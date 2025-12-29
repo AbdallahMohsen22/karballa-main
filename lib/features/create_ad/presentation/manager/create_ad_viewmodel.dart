@@ -274,7 +274,9 @@ class CreateAdViewmodel {
       description: createAdCubit.propertyDescriptionCtrl.valueOrNull,
       // Images and video are optional
       images: createAdCubit.imagesNotifier.value.map((e) => e.path).toList(),
-      videoUrl: createAdCubit.video?.path, // Optional video
+      videoUrl: createAdCubit.isVideoFromDeviceNotifier.value
+          ? createAdCubit.video?.path
+          : createAdCubit.youtubeUrlCtrl.valueOrNull, // Optional video
     );
   }
 }

@@ -88,6 +88,7 @@ class DioFactory {
   static void addInterceptors() {
     errorInterceptor();
     loggerInterceptor();
+    authInterceptor();
     cookieManagerInterceptor();
     // dioSmartRetryInterceptor();
     // dioCacheInterceptor();
@@ -122,7 +123,7 @@ class DioFactory {
     if (!kReleaseMode) {
       // Add the TalkerDioLogger interceptor to log requests and responses
       dio!.interceptors.add(
-         PrettyDioLogger(
+        PrettyDioLogger(
           requestHeader: true,
           requestBody: true,
           responseHeader: true,
@@ -145,6 +146,27 @@ class DioFactory {
     dio!.interceptors.add(
       CookieManager(
         cookieJar,
+      ),
+    );
+  }
+
+  static void authInterceptor() {
+    dio!.interceptors.add(
+      InterceptorsWrapper(
+        onRequest: (options, handler) async {
+          String? token = AppVars.userToken;
+          if (token == null || token.isEmpty) {
+            token = await CacheHelper.getSecuredString("accessToken");
+            if (token != null && token.isNotEmpty) {
+              AppVars.userToken = token;
+            }
+          }
+
+          if (token != null && token.isNotEmpty) {
+            options.headers['Authorization'] = 'Bearer $token';
+          }
+          handler.next(options);
+        },
       ),
     );
   }

@@ -259,7 +259,8 @@ class _UnitDetailsViewState extends State<UnitDetailsView> {
                           ),
                           child: Center(
                             child: Text(
-                              unitDetails.deletionLog!.reason ?? "",
+                              (unitDetails.deletionLog?.reason != null && unitDetails.deletionLog?.reason == "Sold") ?
+                              S.of(context).sold : S.of(context).rented,
                               style: CustomTextStyle.kTextStyleF15.copyWith(
                                 color: context.customColors.errorColor,
                               ),

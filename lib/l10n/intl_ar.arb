@@ -503,6 +503,8 @@
   "ownershipType_ar": "نوع الملكية",
   "phoneNumberIsRequired": "رقم الجوال مطلوب",
   "invalidPhoneNumber": "رقم الجوال غير صالح",
+  "rented": "تم تأجيره",
+  "enterYoutubeLinkHere": "ادخل رابط اليوتيوب هنا",
   "ownershipType": "نوع الملكية"
 
 }

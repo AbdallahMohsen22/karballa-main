@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../core.dart';
 
@@ -71,6 +72,10 @@ class _CustomFormFieldState extends State<CustomFormField> {
                 : FloatingLabelBehavior.auto,
             helperText: widget.helperText,
             hintText: widget.hint,
+            hintStyle: TextStyle(
+              color: context.customColors.primaryColor.shade400,
+              fontSize: 14.sp,
+            ),
             errorText: snapShot.hasError ? snapShot.error.toString() : null,
           ),
         );

@@ -196,11 +196,11 @@ class CreateAdCubit extends Cubit<CreateAdStates> {
   final adType = ValueNotifier("normal");
   String whatsappNumber = "+1234567890";
 
-  @override
   Future<void> close() {
     propertyDescriptionCtrl.close();
     priceCtrl.close();
     phoneCtrl.close();
+    youtubeUrlCtrl.close();
     return super.close();
   }
 
@@ -210,8 +210,14 @@ class CreateAdCubit extends Cubit<CreateAdStates> {
         (a, b) => true,
       );
 
+  final youtubeUrlCtrl = BehaviorSubject<String>();
+  Stream<String> get youtubeUrlStream => youtubeUrlCtrl.stream;
+
   ImagePicker picker = ImagePicker();
   final imagesNotifier = ValueNotifier<List<XFile>>([]);
+
+  final isVideoFromDeviceNotifier = ValueNotifier<bool>(true);
+
   XFile? video;
   final videosNotifier = ValueNotifier<XFile?>(null);
   Uint8List? videoThumbnails;

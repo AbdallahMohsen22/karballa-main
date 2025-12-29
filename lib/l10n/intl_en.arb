@@ -500,5 +500,7 @@
   "invalidPrice": "Invalid Price",
   "pleaseEnterValidPhoneNumber": "Please enter a valid phone number",
   "invalidPhoneNumber": "Invalid Phone Number",
+  "rented": "It was rented",
+  "enterYoutubeLinkHere": "Enter youtube link here",
   "ownershipType": "Ownership Type"
 }

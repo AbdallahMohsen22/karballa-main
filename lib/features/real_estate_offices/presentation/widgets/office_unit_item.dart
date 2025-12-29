@@ -10,7 +10,6 @@ import '../../../../../gen/assets.gen.dart';
 import '../../../../../generated/l10n.dart';
 import '../manager/real_estate_cubit.dart';
 
-
 class OfficeUnitItem extends StatefulWidget {
   final UnitDetailsEntity unitDetails;
 
@@ -70,8 +69,10 @@ class _OfficeUnitItemState extends State<OfficeUnitItem> {
                     ),
                   ),
                   child: CachedNetworkImageWrapper(
-                    imageUrl:widget.unitDetails.images != null ?
-                        "${ApiConstants.imageUrl}${widget.unitDetails.images![0].path}" : "",
+                    imageUrl: widget.unitDetails.images != null &&
+                            widget.unitDetails.images!.isNotEmpty
+                        ? "${ApiConstants.imageUrl}${widget.unitDetails.images![0].path}"
+                        : "",
                     height: context.queryHeight * 0.12,
                     width: context.queryWidth * 0.4,
                     fit: BoxFit.cover,
@@ -159,8 +160,8 @@ class _OfficeUnitItemState extends State<OfficeUnitItem> {
                       FutureBuilder(
                         future: addressFuture,
                         builder: (context, snapshot) => ConstrainedBox(
-                          constraints:
-                              BoxConstraints(maxWidth: context.queryWidth * 0.5),
+                          constraints: BoxConstraints(
+                              maxWidth: context.queryWidth * 0.5),
                           child: Text(
                             snapshot.data ?? "",
                             style: CustomTextStyle.kTextStyleF8.copyWith(
@@ -176,15 +177,15 @@ class _OfficeUnitItemState extends State<OfficeUnitItem> {
                   StyledText(
                     text: widget.unitDetails.productTypeId == 2
                         ? S.of(context).pricePerMonth(shortCurrencyFormat(
-                        S.of(context).iqd,
-                        S.of(context).iqd,
-                        "ar_IQ",
-                        double.parse(widget.unitDetails.price ?? "0")))
+                            S.of(context).iqd,
+                            S.of(context).iqd,
+                            "ar_IQ",
+                            double.parse(widget.unitDetails.price ?? "0")))
                         : shortCurrencyFormat(
-                        S.of(context).iqd,
-                        S.of(context).iqd,
-                        "ar_IQ",
-                        double.parse(widget.unitDetails.price ?? "0")),
+                            S.of(context).iqd,
+                            S.of(context).iqd,
+                            "ar_IQ",
+                            double.parse(widget.unitDetails.price ?? "0")),
                     style: CustomTextStyle.kTextStyleF16.copyWith(
                       color: context.customColors.onAccent,
                     ),

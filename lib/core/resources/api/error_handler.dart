@@ -2,8 +2,6 @@ import 'package:dio/dio.dart';
 
 import '../../core.dart';
 
-
-
 class ErrorHandler implements Exception {
   late Failure failure;
 
@@ -29,7 +27,11 @@ Failure _handleError(DioException error) {
       return DataSource.receiveTimeout.getFailure();
     case DioExceptionType.badResponse:
       if (error.response != null) {
-        return Failure(error.response!.statusCode ?? 0, error.response!.data["message"]?? "Unkown error occurred");
+        if (error.response!.statusCode == 422) {
+          return DataSource.unprocessableEntity.getFailure();
+        }
+        return Failure(error.response!.statusCode ?? 0,
+            error.response!.data["message"] ?? "Unkown error occurred");
       } else {
         return DataSource.kDefault.getFailure();
       }
@@ -37,7 +39,8 @@ Failure _handleError(DioException error) {
       return DataSource.cancel.getFailure();
     default:
       if (error.response != null) {
-        return Failure(error.response!.statusCode ?? 0, error.response!.data["message"] ?? "Unkown error occurred");
+        return Failure(error.response!.statusCode ?? 0,
+            error.response!.data["message"] ?? "Unkown error occurred");
       } else {
         return DataSource.kDefault.getFailure();
       }

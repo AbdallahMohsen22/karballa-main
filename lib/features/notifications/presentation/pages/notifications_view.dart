@@ -28,14 +28,15 @@ class NotificationsView extends StatelessWidget {
                   BlocBuilder<NotificationsCubit, NotificationsStates>(
                     builder: (context, state) {
                       return state.maybeWhen(
-                        loading: () => const StateLoadingWidget(),
+                        loading: () =>
+                            const Expanded(child: StateLoadingWidget()),
                         success: (state) {
-                          return state.notifications!.isNotEmpty
+                          final notifications = state.notifications ?? [];
+                          return notifications.isNotEmpty
                               ? Expanded(
                                   child: ListView.separated(
                                     itemBuilder: (context, index) {
-                                      final notification =
-                                          state.notifications![index];
+                                      final notification = notifications[index];
                                       return NotificationItem(
                                         notification: notification,
                                       );
@@ -43,7 +44,7 @@ class NotificationsView extends StatelessWidget {
                                     separatorBuilder: (context, index) {
                                       return hGap10;
                                     },
-                                    itemCount: state.notifications!.length,
+                                    itemCount: notifications.length,
                                   ),
                                 )
                               : Expanded(
@@ -55,7 +56,8 @@ class NotificationsView extends StatelessWidget {
                                   ),
                                 );
                         },
-                        error: (failure) => StateErrorWidget(failure: failure),
+                        error: (failure) =>
+                            Expanded(child: StateErrorWidget(failure: failure)),
                         orElse: () => const SizedBox.shrink(),
                       );
                     },

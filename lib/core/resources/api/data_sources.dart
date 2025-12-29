@@ -23,6 +23,7 @@ enum DataSource {
   sendTimeout,
   cacheError,
   noInternetConnection,
+  unprocessableEntity,
   kDefault
 }
 
@@ -124,6 +125,11 @@ extension DataSourceExtension on DataSource {
         return Failure(
           ResponseCode.noInternetConnection,
           ResponseMessage.noInternetConnection,
+        );
+      case DataSource.unprocessableEntity:
+        return Failure(
+          ResponseCode.unprocessableEntity,
+          ResponseMessage.unprocessableEntity,
         );
       case DataSource.kDefault:
         return Failure(

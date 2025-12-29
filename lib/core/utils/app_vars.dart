@@ -5,8 +5,9 @@ class AppVars {
 
   static String? fcmToken = "";
   static String? userToken = "";
-  static String bearerToken = "Bearer $userToken";
-  static SocialMediaLinksEntity socialMediaLinks = const SocialMediaLinksEntity();
+  static String get bearerToken => "Bearer $userToken";
+  static SocialMediaLinksEntity socialMediaLinks =
+      const SocialMediaLinksEntity();
 
   static bool isLoggedIn = false;
 }

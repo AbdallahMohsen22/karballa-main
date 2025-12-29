@@ -15,13 +15,15 @@ class CreateAdRepoImpl implements CreateAdRepo {
 
   @override
   Future<Either<Failure, OwnershipTypesEntity>> getOwnershipTypes() async {
-   return await executeAndHandleError(() => _createAdService.getOwnershipTypes(),);
+    return await executeAndHandleError(
+      () => _createAdService.getOwnershipTypes(),
+    );
   }
 
   @override
   Future<Either<Failure, CreateAdEntity>> createAd(
-      CreateAdModel createAdModel,
-      ) async {
+    CreateAdModel createAdModel,
+  ) async {
     final formData = FormData();
 
     // Add text fields
@@ -37,11 +39,16 @@ class CreateAdRepoImpl implements CreateAdRepo {
 
     // Add video if exists
     if (createAdModel.videoUrl != null) {
-      await _addVideoFile(formData, createAdModel.videoUrl!);
+      if (createAdModel.videoUrl!.toLowerCase().startsWith("http") ||
+          createAdModel.videoUrl!.toLowerCase().startsWith("https")) {
+        formData.fields.add(MapEntry('video_url', createAdModel.videoUrl!));
+      } else {
+        await _addVideoFile(formData, createAdModel.videoUrl!);
+      }
     }
 
     return await executeAndHandleError(
-          () => _createAdService.createAd(AppVars.bearerToken, formData),
+      () => _createAdService.createAd(AppVars.bearerToken, formData),
     );
   }
 
@@ -49,7 +56,8 @@ class CreateAdRepoImpl implements CreateAdRepo {
     final fields = [
       _FieldEntry('name', model.name),
       _FieldEntry('product_type_id', model.productTypeId?.toString()),
-      if(model.ownershipTypeId != null) _FieldEntry('ownership_type_id', model.ownershipTypeId?.toString()),
+      if (model.ownershipTypeId != null)
+        _FieldEntry('ownership_type_id', model.ownershipTypeId?.toString()),
       _FieldEntry('price', model.price?.toString()),
       _FieldEntry('area', model.area?.isNotEmpty == true ? model.area : '200'),
       _FieldEntry('region_id', model.regionId?.toString() ?? "1"),
@@ -75,10 +83,12 @@ class CreateAdRepoImpl implements CreateAdRepo {
     }
   }
 
-  Future<void> _addImageFiles(FormData formData, List<String> imagePaths) async {
+  Future<void> _addImageFiles(
+      FormData formData, List<String> imagePaths) async {
     final files = await Future.wait(
       imagePaths.map((path) async {
-        return await MultipartFile.fromFile(path, filename: path.split('/').last);
+        return await MultipartFile.fromFile(path,
+            filename: path.split('/').last);
       }),
     );
 
@@ -88,7 +98,8 @@ class CreateAdRepoImpl implements CreateAdRepo {
   }
 
   Future<void> _addVideoFile(FormData formData, String videoPath) async {
-    final file = await MultipartFile.fromFile(videoPath, filename: videoPath.split('/').last);
+    final file = await MultipartFile.fromFile(videoPath,
+        filename: videoPath.split('/').last);
     formData.files.add(MapEntry('video_url', file));
   }
 }

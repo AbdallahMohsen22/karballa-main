@@ -266,11 +266,11 @@ class _UnitContainerState extends State<UnitContainer> {
               context,
               widget.unitDetails.createdAt ?? DateTime.now(),
               widget.unitDetails.id ?? 0,
-              widget.unitDetails.owner!.phone ?? "+0123456789",
+              widget.unitDetails.owner?.phone ?? "+0123456789",
               widget.unitDetails.description ?? "",
               widget.unitDetails.price ?? "0",
               widget.unitDetails.shareNumber,
-              "${widget.unitDetails.owner!.firstName ?? ""} ${widget.unitDetails.owner!.lastName ?? ""}",
+              "${widget.unitDetails.owner?.firstName ?? ""} ${widget.unitDetails.owner?.lastName ?? ""}",
             ),
           ],
         ),
@@ -295,21 +295,21 @@ Widget _infoBottomContainer(
     child: Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Expanded(
-          child: Column(
-            children: [
-              Icon(
-                Icons.person,
-                size: 20.sp,
-              ),
-              hGap5,
-              Text(
-                ownerName??
-                    "",
-              ),
-            ],
-          ),
-        ),
+        // Expanded(
+        //   child: Column(
+        //     children: [
+        //       Icon(
+        //         Icons.person,
+        //         size: 20.sp,
+        //       ),
+        //       hGap5,
+        //       Text(
+        //         ownerName??
+        //             "",
+        //       ),
+        //     ],
+        //   ),
+        // ),
         Expanded(
           child: Column(
             children: [
