@@ -1,0 +1,15 @@
+[
+    {
+        "relation": [
+            "delegate_permission/common.handle_all_urls"
+        ],
+        "target": {
+            "namespace": "android_app",
+            "package_name": "com.coddiv.karballa",
+            "sha256_cert_fingerprints": [
+                "74:9A:97:10:1B:63:20:53:16:CA:2A:85:10:9A:38:13:E6:50:9D:73:05:1B:0E:2D:80:12:A9:6F:AF:09:9B:D0",
+                "77:36:46:41:19:20:FB:67:0D:D8:F0:BE:50:32:19:72:D2:34:08:E4:AB:3C:21:2A:29:97:57:CE:E7:34:2A:F7"
+            ]
+        }
+    }
+]

@@ -1,0 +1,203 @@
+name: karballa
+description: "A new Flutter project."
+publish_to: 'none' # Remove this line if you wish to publish to pub.dev
+version: 1.0.10+44
+
+environment:
+  sdk: ^3.5.0
+
+dependencies:
+  # Core Dependencies
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  async:
+
+  # State Management
+  bloc: ^8.1.4
+  flutter_bloc: ^8.1.6
+  hydrated_bloc: ^9.1.5
+  dartz: ^0.10.1
+  equatable: ^2.0.7
+  get_it: ^8.0.2
+  injectable: ^2.5.0
+
+  # HTTP & Networking
+  dio: ^5.7.0
+  retrofit: ^4.4.0
+  dio_cookie_manager: ^3.1.1
+  cookie_jar: ^4.0.8
+  dio_http2_adapter: ^2.5.3
+  dio_cache_interceptor: ^3.5.0
+  dio_cache_interceptor_hive_store: ^3.2.2
+  dio_smart_retry: ^7.0.1
+  connectivity_plus: ^6.0.5
+  universal_platform: ^1.1.0
+  envied: ^0.5.4+1
+  tf_dio_cache: ^1.0.2
+  dart_jsonwebtoken: ^2.14.2
+  freezed_annotation: ^2.4.4
+
+  # Firebase
+  firebase_core: ^3.6.0
+  firebase_analytics: ^11.3.3
+  firebase_crashlytics: ^4.1.3
+  firebase_messaging: ^15.1.3
+
+  # Caching & Storage
+  hive: ^2.2.3
+  hive_flutter: ^1.1.0
+  shared_preferences: ^2.3.2
+  flutter_secure_storage: ^9.2.2
+
+  # UI & Styling
+  flutter_svg: ^2.0.10+1
+  flutter_hooks: ^0.20.5
+  flutter_screenutil: ^5.9.3
+  styled_text:
+    git:
+      url: https://github.com/Maatteogekko/styled_text_package.git
+      path: styled_text
+  pinput: ^5.0.0
+  skeletonizer: ^2.1.0+1
+  gap: ^3.0.1
+  material_design_icons_flutter: ^7.0.7296
+  flutter_html:
+  conditional_builder_null_safety: ^0.0.6
+  iconify_flutter_plus: ^1.0.4
+  getwidget: ^7.0.0
+  carousel_slider: ^5.0.0
+  smooth_page_indicator: ^1.2.0+3
+  image_stack: ^2.1.1
+  animated_rating_stars: ^1.0.1
+  dropdown_button2: ^2.3.9
+  video_player: ^2.10.0
+
+  # Image Handling
+  cached_network_image: ^3.4.1
+  flutter_image_compress: ^2.3.0
+#  blurhash: ^1.1.1
+#  flutter_blurhash: ^0.8.2
+  image_picker: ^1.1.2
+  easy_image_viewer: ^1.5.1
+
+  # Utilities
+  path_provider: ^2.1.4
+  json_annotation: ^4.9.0
+  uuid: ^4.4.0
+  meta:
+  dartx: ^1.2.0
+  observable_ish: ^6.0.5
+  stream_transform: ^2.1.0
+  decimal:
+  android_id: ^0.4.0
+  flutter_udid: ^3.0.0
+  device_info_plus: ^11.1.1
+  googleapis: ^13.2.0
+  googleapis_auth: ^1.6.0
+  permission_handler: ^11.3.1
+  url_launcher: ^6.3.1
+  rxdart: ^0.28.0
+  geocoding: ^3.0.0
+  google_maps_flutter: ^2.10.0
+  location:
+  video_thumbnail: ^0.5.6
+
+  # Design & UX
+  flutter_native_splash: ^2.3.0
+  flutter_launcher_icons: ^0.14.1
+  flex_color_scheme: ^8.0.2
+
+  # Localization
+  country_code_picker: ^3.0.0
+  flutter_localizations:
+    sdk: flutter
+  intl: ^0.20.2
+  intl_utils:
+  intl_translation: ^0.20.0
+
+
+  # Debugging & Logging
+  pretty_dio_logger: ^1.4.0
+  talker: ^4.5.1
+  talker_flutter: ^4.5.1
+  talker_dio_logger: ^4.5.1
+  talker_bloc_logger: ^4.5.1
+  app_links: ^6.4.0
+
+  # Notifications
+  toastification: ^2.3.0
+
+  # Others
+  asset_showcase: ^1.0.4
+  rename: ^3.0.2
+  flutter_phoenix: ^1.1.1
+  share_plus: ^10.1.4
+
+dev_dependencies:
+  # Core Flutter Dependencies
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0 # Recommended lints for good coding practices
+
+  # Code Generators
+  build_runner: ^2.4.13 # Build system for code generation
+  envied_generator: ^0.5.4+1 # Generator for Envied package
+  freezed: ^2.4.7 # Immutable class generator
+  json_serializable: ^6.8.0 # JSON serialization code generator
+  hive_generator: ^2.0.1 # Generates TypeAdapters for Hive
+  injectable_generator: ^2.6.2 # Dependency injection code generator
+  retrofit_generator: ^8.2.1 # Generator for Retrofit-based HTTP client
+  flutter_gen_runner: ^5.8.0 # Code generator for assets, fonts, and colors
+  app_version_update: ^6.0.0
+
+
+  # Web Support
+  build_web_compilers: ^4.0.11 # Wraps dart2js and DDC compilers
+
+flutter_intl:
+  enabled: true
+
+flutter_gen:
+  integrations:
+    flutter_svg: true
+
+  assets:
+    enabled: true
+    outputs:
+      class_name: AppImages
+
+  fonts:
+    enabled: true
+    outputs:
+      class_name: FontFamily
+
+flutter:
+  uses-material-design: true
+  generate: true
+
+  assets:
+    - assets/images/
+    - assets/svgs/
+
+  fonts:
+    - family: URW-Geometric
+      fonts:
+        - asset: assets/fonts/URW-Geometric-Black.otf
+          weight: 900
+        - asset: assets/fonts/URW-Geometric-ExtraBold.otf
+          weight: 800
+        - asset: assets/fonts/URW-Geometric-Bold.otf
+          weight: 700
+        - asset: assets/fonts/URW-Geometric-SemiBold.otf
+          weight: 600
+        - asset: assets/fonts/URW-Geometric-Medium.otf
+          weight: 500
+        - asset: assets/fonts/URW-Geometric-Regular.otf
+          weight: 400
+        - asset: assets/fonts/URW-Geometric-Light.otf
+          weight: 300
+        - asset: assets/fonts/URW-Geometric-ExtraLight.otf
+          weight: 200
+        - asset: assets/fonts/URW-Geometric-Thin.otf
+          weight: 100

@@ -1,0 +1,504 @@
+{
+  "@@locale": "en",
+  
+  "ErrorHandler_success": "success",
+  "@ErrorHandler_success": {
+    "description": "Message shown when an operation is successful."
+  },
+
+  "ErrorHandler_badRequestError": "bad request. try again later",
+  "@ErrorHandler_badRequestError": {
+    "description": "Error message for a bad request from the user."
+  },
+
+  "ErrorHandler_noContent": "success with not content",
+  "@ErrorHandler_noContent": {
+    "description": "Message for successful request with no content."
+  },
+
+  "ErrorHandler_multipleChoices": "Choose an option to continue",
+  "@ErrorHandler_multipleChoices": {
+    "description": "Message shown when multiple choices are available."
+  },
+
+  "ErrorHandler_movedPermanently": "This URL is no longer available",
+  "@ErrorHandler_movedPermanently": {
+    "description": "Message for permanently moved resources."
+  },
+
+  "ErrorHandler_forbiddenError": "forbidden request. try again later",
+  "@ErrorHandler_forbiddenError": {
+    "description": "Error message for forbidden requests."
+  },
+
+  "ErrorHandler_unauthorizedError": "user unauthorized, try again later",
+  "@ErrorHandler_unauthorizedError": {
+    "description": "Error message for unauthorized access."
+  },
+
+  "ErrorHandler_paymentRequired": "Payment Required",
+  "@ErrorHandler_paymentRequired": {
+    "description": "Message shown when payment is required for access."
+  },
+
+  "ErrorHandler_unprocessableContentError": "unprocessable data, check it and try again",
+  "@ErrorHandler_unprocessableContentError": {
+    "description": "Error message for unprocessable content or invalid data."
+  },
+
+  "ErrorHandler_badGateway": "Invalid data, please try again",
+  "@ErrorHandler_badGateway": {
+    "description": "Error message for invalid gateway data."
+  },
+
+  "ErrorHandler_serviceUnavailable": "Server is under maintenance",
+  "@ErrorHandler_serviceUnavailable": {
+    "description": "Message for when the server is unavailable due to maintenance."
+  },
+
+  "ErrorHandler_notFoundError": "url not found, try again later",
+  "@ErrorHandler_notFoundError": {
+    "description": "Message for when the requested URL is not found."
+  },
+
+  "ErrorHandler_conflictError": "conflict found, try again later",
+  "@ErrorHandler_conflictError": {
+    "description": "Message shown when there is a conflict in the request."
+  },
+
+  "ErrorHandler_internalServerError": "some thing went wrong, try again later",
+  "@ErrorHandler_internalServerError": {
+    "description": "Error message for internal server errors."
+  },
+
+  "ErrorHandler_unknownError": "some thing went wrong, try again later",
+  "@ErrorHandler_unknownError": {
+    "description": "Message for any unknown errors that occur."
+  },
+
+  "ErrorHandler_timeoutError": "time out, try again late",
+  "@ErrorHandler_timeoutError": {
+    "description": "Message shown when a request times out."
+  },
+
+  "ErrorHandler_defaultError": "some thing went wrong, try again later",
+  "@ErrorHandler_defaultError": {
+    "description": "Generic error message for fallback scenarios."
+  },
+
+  "ErrorHandler_cacheError": "cache error, try again later",
+  "@ErrorHandler_cacheError": {
+    "description": "Error message for issues with the cache."
+  },
+
+  "ErrorHandler_noInternetError": "Please check your internet connection",
+  "@ErrorHandler_noInternetError": {
+    "description": "Message shown when there is no internet connection."
+  },
+
+  "ErrorHandler_methodNotAllowedError": "Unsupported, please try Again later",
+  "@ErrorHandler_methodNotAllowedError": {
+    "description": "Message for unsupported or forbidden HTTP methods."
+  },
+
+  "ErrorHandler_permanentRedirect": "Permanent redirect, method and body will not change",
+  "@ErrorHandler_permanentRedirect": {
+    "description": "Message for when the resource has been permanently redirected."
+  },
+
+  "ErrorHandler_tooManyRequests": "Too many requests. Please try again later.",
+  "@ErrorHandler_tooManyRequests": {
+    "description": "Message shown when the server has received too many requests."
+  },
+
+  "ErrorHandler_unavailableForLegalReasons": "Access to this resource is denied due to legal reasons.",
+  "@ErrorHandler_unavailableForLegalReasons": {
+    "description": "Message shown when access to a resource is blocked for legal reasons."
+  },
+
+  "ErrorHandler_unknownErrorOccurred": "Unknown error occurred",
+  "@ErrorHandler_unknownErrorOccurred": {
+    "description": "Generic message for any unknown errors."
+  },
+
+  "ErrorHandler_connectionError": "Connection to server failed",
+  "@ErrorHandler_connectionError": {
+    "description": "Message shown when the connection to the server fails."
+  },
+
+  "ErrorHandler_requestError": "Request to the server was cancelled",
+  "@ErrorHandler_requestError": {
+    "description": "Message for when the request is cancelled before completion."
+  },
+
+  "ErrorHandler_connectionTimeout": "Connection timeout with the server",
+  "@ErrorHandler_connectionTimeout": {
+    "description": "Error message for when the connection times out."
+  },
+
+  "ErrorHandler_connectionToServerFailed": "Connection to the server failed due to internet connection",
+  "@ErrorHandler_connectionToServerFailed": {
+    "description": "Message when the server connection fails due to network issues."
+  },
+
+  "ErrorHandler_receiveTimeout": "Receive timeout in connection with the server",
+  "@ErrorHandler_receiveTimeout": {
+    "description": "Message for when a receive timeout occurs in a server connection."
+  },
+
+  "ErrorHandler_sendTimeout": "Send timeout in connection with the server",
+  "@ErrorHandler_sendTimeout": {
+    "description": "Message for when a send timeout occurs in a server connection."
+  },
+
+  "ErrorHandler_somethingWentWrong": "Something went wrong",
+  "@ErrorHandler_somethingWentWrong": {
+    "description": "Generic error message for any unspecified issues."
+  },
+
+  "ErrorWidgets_errorOccurred": "Error Occurred!",
+  "@ErrorWidgets_errorOccurred": {
+    "description": "Message displayed when an error occurs."
+  },
+
+  "ErrorWidgets_errorSummary": "Error Summary",
+  "@ErrorWidgets_errorSummary": {
+    "description": "Label for a section summarizing an error."
+  },
+
+  "ErrorWidgets_errorContext": "Error Context",
+  "@ErrorWidgets_errorContext": {
+    "description": "Label for a section describing the error's context."
+  },
+
+  "ErrorWidgets_exception": "Exception",
+  "@ErrorWidgets_exception": {
+    "description": "Label for an exception that caused the error."
+  },
+
+  "ErrorWidgets_errorCode": "Error Code",
+  "@ErrorWidgets_errorCode": {
+    "description": "Label for displaying the error code."
+  },
+
+  "NoInternetWidget_noInternetConnection": "No Internet Connection",
+  "@NoInternetWidget_noInternetConnection": {
+    "description": "Message shown when there is no internet connection."
+  },
+  
+  "NoInternetWidget_checkInternetConnection": "Something wrong with your connection, Please try again after a moment",
+  "@NoInternetWidget_checkInternetConnection": {
+    "description": "Message instructing the user to check their internet connection."
+  },
+
+  "GeneralMessages_error": "Error: {errCode}, {err}",
+  "@GeneralMessages_error": {
+    "description": "General error message displaying error code and error description.",
+    "placeholders": {
+      "errCode": {},"err":{}
+
+  }
+  },
+
+  "GeneralMessages_noImageAvailable": "No image available",
+  "@GeneralMessages_noImageAvailable": {
+    "description": "Message shown when an image is unavailable."
+  },
+
+  "GeneralMessages_stateError": "Error {errCode}",
+  "@GeneralMessages_stateError": {
+    "description": "General error message displaying error code on cubit state errors.",
+    "placeholders": {
+      "errCode": {}
+    }
+  },
+
+  "error": "Error",
+  "success": "Success",
+
+  "karballa": "Karballa",
+  "@karballa": {
+    "description": "Application name"
+  },
+  "readyToExplore": "Ready to explore?",
+  "registrationByPhoneNumber": "Registration by phone number",
+  "login": "Login",
+  "phoneNumber": "Phone Number",
+  "password": "Password",
+  "dontHaveAnAccount": "Don't have an account? <a>Register as user</a> or <b>Register as real estate company</b> or <c>Continue as guest</c>",
+  "rememberMe": "Remember Me",
+  "forgotPassword": "Forgot password?",
+  "pleaseEnterYourPhoneNumber": "Please enter your phone number",
+  "pleaseEnterAValidPhoneNumber": "Please enter a valid phone number",
+  "pleaseEnterYourPassword": "Please enter your password",
+  "passwordMustBeAtLeast8Characters": "Password must be at least 8 characters",
+  "register": "Register",
+  "firstName": "First Name",
+  "lastName": "Last Name",
+  "email": "Email",
+  "passwordConfirmation": "Password Confirmation",
+  "alreadyHaveAnAccount": "Already have an account? <a>login</a>",
+  "phoneNumberAlreadyRegistered": "Phone number already registered",
+  "pleaseEnterYourFirstName": "Please enter your first name",
+  "pleaseEnterYourLastName": "Please enter your last name",
+  "pleaseEnterYourEmail": "Please enter your email",
+  "pleaseEnterAValidEmail": "Please enter a valid email",
+  "pleaseConfirmYourPassword": "Please confirm your password",
+  "passwordsDoNotMatch": "Passwords do not match",
+  "enterTheCode": "Enter the code",
+  "enterThe4NumbersThatWereSentToYourPhone": "Enter the 4 numbers that were sent to your phone number <a>{phoneNumber}</a>",
+  "enterConfirmationCode": "Enter confirmation code",
+  "didntReceiveTheVerificationCoderesendTheVerificationCode": "Didn't receive the verification code? <a>Resend the verification code</a>",
+  "pleaseEnterTheActivationCode": "Please enter the activation code",
+  "forgot": "Forgot Password",
+  "continueBtn": "Continue",
+  "changePassword": "Change Password",
+  "pleaseEnterYourNewPassword": "Please enter your new password",
+  "pleaseConfirmYourNewPassword": "Please confirm your new password",
+  "passwordsDoesNotMatch": "Passwords does not match",
+  "hello": "Hello\n<a>{userName}</a>",
+  "@hello": {
+    "placeholders": {
+      "userName": {}
+    }
+  },
+  "findAHomeApartment": "Find a Home, Apartment",
+  "addAnAd": "Add an ad",
+  "pricePerMonth": "{price} <a>/Month</a>",
+  "@pricePerMonth": {
+    "placeholders": {
+      "price": {}
+    }
+  },
+  "sell": "Sell",
+  "rent": "Rent",
+  "perMonth": "Per Month",
+  "locationAndUtilities": "Location and Utilities",
+  "evaluations": "Evaluations",
+  "viewAll": "View all",
+  "rating": "{ratingCount} Rating",
+  "@rating": {
+    "placeholders" : {
+      "ratingCount": {}
+    }
+  },
+  "awayFromYourLocation": "{location} away from your location",
+  "callNow": "Call Now",
+  "areYouSureYouWantToCloseTheApp": "Are you sure you want to close the app?",
+  "yes": "Yes",
+  "no": "No",
+  "bookmarks": "Bookmarks",
+  "settings": "Settings",
+  "language": "Language",
+  "deleteAccount": "Delete Account",
+  "areYouSureYouWantToDeleteYourAccount": "Are you sure you want to delete your account?",
+  "logout": "Logout",
+  "myAds": "My Ads",
+  "confirm": "Confirm",
+  "next": "Next",
+  "yourPropertyHasBeenSuccessfullyAdded": "Your property has been successfully added",
+  "finish": "Finish",
+  "addMore": "Add more",
+  "helloFillInTheDetailsOfYourProperty": "Hello, Fill in the details of your <a>property</a>",
+  "propertyDescription": "Property Description",
+  "propertyType": "Property Type",
+  "whereIsTheLocation": "Where is the <a>location</a>?",
+  "addPhotosOfYourProperty": "Add <a>photos</a> of your property",
+  "almostDoneContinueFillingOutTheInformation": "Almost done. Continue filling out the information",
+  "rentalPrice": "Rental price",
+  "propertyDetails": "Property Details",
+  "environmentFacilities": "Environment/Facilities",
+  "personalAccount": "Personal Account",
+  "putYourPropertyForRentInKarballaRealEstate": "Put your property for rent in Karballa Real Estate!",
+  "legalDivisions": "Legal Divisions",
+  "search": "Search",
+  "breif": "Breif",
+  "ratings": "Ratings",
+  "socialMediaLinks": "Social Media Links",
+  "facebook": "Facebook",
+  "twitter": "Twitter",
+  "youtube": "YouTube",
+  "instagram": "Instagram",
+  "snapchat": "Snapchat",
+  "tiktok": "TikTok",
+  "pinterest": "Pinterest",
+  "aboutUs": "About Us",
+  "realStateOffices": "Real state offices",
+  "bestConstructionCompanies": "Best Construction Companies",
+  "realEstates": "Real Estates",
+  "updateAd": "Update Ad",
+  "changeStatus": "Change Status",
+  "deleteAd": "Delete Ad",
+  "addYourReview": "Add your review",
+  "submitReview": "Submit Review",
+  "electricity": "Electricity",
+  "waterSupply": "Water Supply",
+  "gasSupply": "Gas Supply",
+  "sewageSystem": "Sewage System",
+  "internetWiFi": "Internet/Wi-Fi",
+  "cableTV": "Cable TV",
+  "solarPower": "Solar Power",
+  "trashCollection": "Trash Collection",
+  "recyclingServices": "Recycling Services",
+  "heating": "Heating",
+  "airConditioning": "Air Conditioning",
+  "smartHomeFeatures": "Smart Home Features",
+  "fullyFurnished": "Fully Furnished",
+  "modernKitchen": "Modern Kitchen",
+  "walkInCloset": "Walk-in Closet",
+  "laundryRoom": "Laundry Room",
+  "homeOffice": "Home Office",
+  "fireplace": "Fireplace",
+  "elevator": "Elevator",
+  "gymFitnessCenter": "Gym/Fitness Center",
+  "saunaSteamRoom": "Sauna/Steam Room",
+  "indoorPool": "Indoor Pool",
+  "homeTheater": "Home Theater",
+  "securitySystem": "Security System",
+  "petFriendlyFeatures": "Pet-Friendly Features",
+  "balconyTerrace": "Balcony/Terrace",
+  "gardenYard": "Garden/Yard",
+  "swimmingPool": "Swimming Pool",
+  "parking": "Parking (Garage, Driveway, Covered Parking)",
+  "playground": "Playground",
+  "bbqArea": "BBQ Area",
+  "outdoorSeating": "Outdoor Seating",
+  "privateBeachAccess": "Private Beach Access",
+  "rooftopDeck": "Rooftop Deck",
+  "fencedYard": "Fenced Yard",
+  "security24_7": "24/7 Security",
+  "gatedCommunity": "Gated Community",
+  "clubhouse": "Clubhouse",
+  "sharedGym": "Shared Gym",
+  "sharedPool": "Shared Pool",
+  "tennisBasketballCourt": "Tennis/Basketball Court",
+  "walkingJoggingTrails": "Walking/Jogging Trails",
+  "dogPark": "Dog Park",
+  "conciergeService": "Concierge Service",
+  "communityGarden": "Community Garden",
+  "eventSpaces": "Event Spaces",
+  "bikeStorage": "Bike Storage",
+  "carChargingStations": "Car Charging Stations (EV Charging)",
+  "highSpeedInternet": "High-Speed Internet",
+  "conferenceRooms": "Conference Rooms",
+  "receptionArea": "Reception Area",
+  "cafeteria": "Cafeteria",
+  "parkingLot": "Parking Lot",
+  "securityServices": "Security Services",
+  "restrooms": "Restrooms",
+  "storageSpace": "Storage Space",
+  "wheelchairAccessibility": "Wheelchair Accessibility",
+  "energyEfficientAppliances": "Energy-Efficient Appliances",
+  "waterEfficientFixtures": "Water-Efficient Fixtures",
+  "greenBuildingCertification": "Green Building Certification (LEED, ENERGY STAR)",
+  "proximityToPublicTransport": "Proximity to Public Transport",
+  "proximityToSchools": "Proximity to Schools",
+  "proximityToShoppingCenters": "Proximity to Shopping Centers",
+  "proximityToHospitals": "Proximity to Hospitals",
+  "proximityToParks": "Proximity to Parks",
+  "noiseReductionFeatures": "Noise Reduction Features",
+  "noReviews": "No Reviews",
+  "beTheFirstToReviewThisProperty": "Be the first to review this property",
+  "categories": "Categories",
+  "constructionCompanies": "Construction Companies",
+  "realEstateOffices": "Real Estate Offices",
+  "pinIsIncorrect": "Pin is incorrect",
+  "skip": "Skip",
+  "bedroom": "Bedroom",
+  "bathroom": "Bathroom",
+  "kitchen": "Kitchen",
+  "livingRoom": "Living Room",
+  "balcony": "Balcony",
+  "findTheBestOptionForYourFutureHome": "Find the best option for your <a>future home</a>",
+  "findTheBestPlaceToStayAtAGoodPrice": "Find the best place to stay at a <a>good price</a>",
+  "rentOutYourPropertyQuicklyWithOneClick": "Rent out your property quickly <a>with one click</a>",
+  "featuredAds": "Featured ads",
+  "contactUs": "Contact us",
+  "others": "Others",
+  "address": "Address",
+  "whatsapp": "Whatsapp",
+  "searchNow": "Search now",
+  "selectTheTypeOfAdYouWantToAdd": "Select the type of ad you want to add",
+  "normalAd": "Normal Ad",
+  "featuredAd": "Featured Ad",
+  "officeName": "Real Estate Company name",
+  "officeAddress": "Real Estate Company address",
+  "registerAsUser": "User",
+  "registerAsOffice": "Real Estate Company",
+  "callNowOnWhatsapp": "Call now on Whatsapp",
+  "price": "Price",
+  "noUnitsFound": "No units found",
+  "@timeAgo": {
+    "description": "Time ago messages with pluralization"
+  },
+  "timeAgo": "{count, plural, =0 {just now} =1 {1 second ago} other {{count} seconds ago}}",
+  "timeAgoMinute": "{count, plural, =1 {1 minute ago} other {{count} minutes ago}}",
+  "timeAgoHour": "{count, plural, =1 {1 hour ago} other {{count} hours ago}}",
+  "timeAgoDay": "{count, plural, =1 {1 day ago} other {{count} days ago}}",
+  "changePassRequestSuccess": "Your password changing request was sent to the admins, they will contact you soon",
+  "propertyDescriptionMustBeAdded": "Property description must be added",
+  "priceMustBeAdded": "Price must be added",
+  "selectedLocation": "Selected Location",
+  "locationPermissionIsDenied": "Location permission is denied.",
+  "locationServiceIsDisabled": "Location service is disabled.",
+  "propertyImages": "Property Images",
+  "propertyImagesMustBeAdded": "Property Images Must Be Added",
+  "call": "Call",
+  "engineeringOffices": "Engineering Offices",
+  "continueAsAGuest": "Continue as a guest",
+  "selectArea": "Select area",
+  "createAdFormIndividuals": "Create Ad Form (Individuals)",
+  "termsOfAddition": "Terms of addition",
+  "whyDoYouWantToDeleteThisAd": "Why do you want to delete this ad?",
+  "sold": "Sold",
+  "changedMyMind": "Changed my mind",
+  "includePropertyImagesOnly": "Include property-related images only (optional field)",
+  "enterPriceCorrectly": "Enter the price in the correct format (optional field)",
+  "enterBasicDetails": "Enter the area, purpose, type, and details",
+  "selectDetailsAccurately": "Select the area, purpose, type, and category accurately",
+  "mentionAreaSize": "Mention details such as the area/size",
+  "writeInSimpleArabic": "Please write in simple and clear Arabic language",
+  "scrollForMore": "Scroll for more",
+  "iqd": "IQD",
+  "shareLink": "check out this ad https://karblarealestate.com/product/{productId}",
+  "@shareLink" : {
+    "placeholders": {
+      "productId": {}
+    }
+  },
+  "checkOutThisAd": "Check out this ad",
+  "saled": "Saled",
+  "addImages": "Add Image(s)",
+  "whatsappChat": "Whatsapp Chat",
+  "month": "Month",
+  "featured": "Featured",
+  "whatsappMessage": "Hello, I'm interested in your property *{description}* listed at *{price} IQD*. Could you please provide more details? \nhttps://karblarealestate.com/product/{id}",
+  "@whatsappMessage": {
+    "placeholders": {
+      "description": {},
+      "price": {},
+      "id": {}
+    }
+  },
+  "pending": "Pending",
+  "approved": "Approved",
+  "rejected": "Rejected",
+  "notifications": "Notifications",
+  "youHaveNoNotificationsYet": "You have no notifications yet",
+  "region": "Region",
+  "home": "Home",
+  "newVersionUpdate": "New Version Update",
+  "update": "update",
+  "updateYourAppToTheLatestVersionToContinueUsing": "Update your app to the latest version to continue using it.",
+  "residentialComplexes": "Residential Complexes",
+  "addVideo": "Add Video",
+  "requiredFieldsMissing": "Required Fields Missing",
+  "pleaseFillAllRequiredFields": "Please fill the following required fields",
+  "pleaseEnter": "Please enter",
+  "priceMustBeGreaterThanZero": "Price must be greater than zero",
+  "pleaseEnterValidPrice": "Please enter a valid price",
+  "invalidPrice": "Invalid Price",
+  "pleaseEnterValidPhoneNumber": "Please enter a valid phone number",
+  "invalidPhoneNumber": "Invalid Phone Number",
+  "ownershipType": "Ownership Type"
+}

@@ -1,0 +1,138 @@
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  plugins:
+    - dart_code_metrics
+  errors:
+    dead_code: info
+    avoid_print: error
+    empty_catches: error
+    missing_return: error
+    camel_case_types: error
+    prefer_final_fields: error
+    prefer_final_locals: error
+    invalid_assignment: warning
+    no_duplicate_case_values: error
+    invalid_annotation_target: ignore
+  exclude:
+    - test/**
+    - "**/*.g.dart"
+    - "**/*.freezed.dart"
+    - "**/*.config.dart"
+    - lib/generated/**
+    - i18n/**
+
+dart_code_metrics:
+  metrics:
+    cyclomatic-complexity: 20
+    number-of-arguments: 8
+    lines-of-code: 100
+    source-lines-of-code: 70
+    number-of-methods: 20
+  metrics-exclude:
+    - test/**
+    - "**/*.g.dart"
+    - "**/*.freezed.dart"
+    - "**/*.config.dart"
+    - lib/generated/**
+    - i18n/**
+  rules:
+    - prefer-trailing-comma:
+        severity: style
+    - no-boolean-literal-compare:
+    - no-empty-block:
+        severity: warning
+  anti-patterns:
+    - long-method:
+        severity: warning
+
+linter:
+  rules:
+    # Common and recommended rules
+    avoid_print: true # Avoid using print statements
+    prefer_const_constructors: true # Use const constructors where possible
+    prefer_const_literals_to_create_immutables: true # Use const for immutable collections
+    prefer_final_locals: true # Prefer final for local variables
+    prefer_single_quotes: false # Prefer single quotes for strings
+
+    # Styling rules
+    always_put_required_named_parameters_first: true # Named parameters first
+    annotate_overrides: true # Annotate overridden methods
+    avoid_empty_else: true # Avoid empty else statements
+    avoid_redundant_argument_values: true # Avoid redundant arguments
+    avoid_slow_async_io: true # Avoid slow async IO operations
+    prefer_is_not_empty: true # Prefer using .isNotEmpty for iterables
+    avoid_as: true # Avoid 'as' operator to prevent runtime type errors
+    avoid_annotating_with_dynamic: true # Avoid annotating with dynamic
+    unnecessary_brace_in_string_interps: true # Avoid unnecessary braces in string interpolations
+
+    # Naming conventions
+    camel_case_types: true # Use camelCase for types
+    constant_identifier_names: true # Constant identifier names
+    library_prefixes: true # Library prefixes should be in lowercase_with_underscores
+    non_constant_identifier_names: true # Non-constant identifier names
+    library_names: true # Library names should be in lowercase_with_underscores
+    camel_case_extensions: true # Use camelCase for extensions
+    file_names: true # File names should be lowercase_with_underscores
+
+    # Best practices
+    avoid_function_literals_in_foreach_calls: true # Avoid function literals in forEach calls
+    avoid_positional_boolean_parameters: true # Avoid positional boolean parameters
+    avoid_private_typedef_functions: true # Avoid private typedef functions
+    avoid_returning_this: true # Avoid returning this
+    avoid_types_as_parameter_names: true # Avoid using types as parameter names
+    avoid_void_async: true # Avoid async functions that return void
+    await_only_futures: true # Ensure await expressions are for Future
+    cascade_invocations: true # Prefer cascading invocations
+    use_function_type_syntax_for_parameters: true # Use function type syntax for parameters
+    use_key_in_widget_constructors: true # Use a key in widget constructors
+    use_rethrow_when_possible: true # Use rethrow for exceptions
+    use_setters_to_change_properties: true # Use setters to change properties
+    avoid_init_to_null: true # Avoid initializing variables to null
+    prefer_final_fields: true # Prefer final fields for class members
+    unnecessary_const: true # Avoid using unnecessary const
+    no_logic_in_create_state: true # Avoid putting logic in createState
+    prefer_void_to_null: true # Prefer void to null
+    throw_in_finally: true # Avoid throw in finally
+    close_sinks: true # Ensure sinks are closed
+    cancel_subscriptions: true # Ensure subscriptions are cancelled
+    collection_methods_unrelated_type: true # Avoid collection methods with unrelated types
+    unrelated_type_equality_checks: true # Avoid equality checks with unrelated types
+    avoid_multiple_declarations_per_line: true # Avoid multiple declarations per line
+    avoid_returning_null_for_void: true # Avoid returning null for void
+
+    # Documentation rules
+    comment_references: true # Use comment references in documentation
+    # one_member_abstracts: true # Use abstract classes with a single member
+    always_declare_return_types: true # Always declare return types
+
+    # Enforce line length
+    lines_longer_than_80_chars: false # Allow lines longer than 80 chars for better readability
+
+    # Additional lint rules
+    no_duplicate_case_values: true # No duplicate case values in switch statements
+    empty_catches: true # Avoid empty catch blocks
+    prefer_const_constructors_in_immutables: true # Use const constructors in immutable classes
+    prefer_const_declarations: true # Use const for variable declarations
+    prefer_is_empty: true # Prefer using .isEmpty for iterables
+    unnecessary_overrides: true # Avoid unnecessary method overrides
+
+    # Effective Dart
+    prefer_typing_uninitialized_variables: true # Prefer typing uninitialized variables
+    curly_braces_in_flow_control_structures: true # Always use curly braces for control structures
+
+    # Readability and Maintainability
+    prefer_interpolation_to_compose_strings: true # Prefer using string interpolation to compose strings
+    prefer_iterable_whereType: true # Prefer using Iterable.whereType instead of Iterable.where with a type test
+
+    # Flutter Specific
+    prefer_mixin: true # Prefer using mixin classes where applicable
+    avoid_bool_literals_in_conditional_expressions: true # Avoid using boolean literals in conditional expressions
+    avoid_catching_errors: true # Avoid catching errors that are not exceptions
+
+    # Performance
+    avoid_dynamic_calls: true # Avoid dynamic calls and prefer static calls for better performance
+    avoid_unnecessary_containers: true # Avoid using unnecessary container widgets
+
+    # Security
+    avoid_web_libraries_in_flutter: true # Avoid using web libraries in Flutter apps

@@ -1,0 +1,19 @@
+<svg width="30" height="41" viewBox="0 0 30 41" fill="none" xmlns="http://www.w3.org/2000/svg">
+<mask id="path-1-inside-1_175_1034" fill="white">
+<rect y="0.487793" width="29.12" height="39.7737" rx="0.536585"/>
+</mask>
+<rect y="0.487793" width="29.12" height="39.7737" rx="0.536585" stroke="#006599" stroke-width="3" mask="url(#path-1-inside-1_175_1034)"/>
+<mask id="path-2-inside-2_175_1034" fill="white">
+<rect x="4.26141" y="5.45972" width="20.5971" height="9.23317" rx="0.536585"/>
+</mask>
+<rect x="4.26141" y="5.45972" width="20.5971" height="9.23317" rx="0.536585" stroke="#006599" stroke-width="3" mask="url(#path-2-inside-2_175_1034)"/>
+<rect x="5" y="17" width="2" height="2" rx="1" fill="#006599"/>
+<rect x="5" y="25" width="2" height="2" rx="1" fill="#006599"/>
+<rect x="5" y="33" width="2" height="2" rx="1" fill="#006599"/>
+<rect x="14" y="17" width="2" height="2" rx="1" fill="#006599"/>
+<rect x="14" y="25" width="2" height="2" rx="1" fill="#006599"/>
+<rect x="14" y="33" width="2" height="2" rx="1" fill="#006599"/>
+<rect x="22" y="17" width="2" height="2" rx="1" fill="#006599"/>
+<rect x="22" y="25" width="2" height="2" rx="1" fill="#006599"/>
+<rect x="22" y="33" width="2" height="2" rx="1" fill="#006599"/>
+</svg>
