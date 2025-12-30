@@ -56,16 +56,18 @@ class _HomeViewState extends State<HomeView> {
       }
     });
   }
-  List<UnitDetailsEntity> filteredUnits =[];
+
+  List<UnitDetailsEntity> filteredUnits = [];
   @override
   void initState() {
     super.initState();
     verifyVersion(context);
     scrollController.addListener(scrollListener);
   }
+
   int nextPage = 1;
   bool isLoading = false;
-  bool isEnd =false;
+  bool isEnd = false;
   final selectedType = ValueNotifier<num>(-1);
   final selectedCategory = ValueNotifier<num>(-1);
   final selectedRegionId = ValueNotifier<num>(-1);
@@ -75,17 +77,23 @@ class _HomeViewState extends State<HomeView> {
     final currentPositions = scrollController.position.pixels;
     final maxScrollLength = scrollController.position.maxScrollExtent;
     if (currentPositions >= 0.7 * maxScrollLength) {
-      if (!isLoading&&!isEnd) {
+      if (!isLoading && !isEnd) {
         isLoading = true;
-        if(selectedCategory.value==-1){
-          await context.read<UnitCubit>().getCategoryProducts(page: ++nextPage,);
-        }else {
+        if (selectedCategory.value == -1) {
           await context.read<UnitCubit>().getCategoryProducts(
-              page: ++nextPage, categoryId: selectedCategory.value,regionId: selectedRegionId.value,typeId: selectedType.value);
+                page: ++nextPage,
+              );
+        } else {
+          await context.read<UnitCubit>().getCategoryProducts(
+              page: ++nextPage,
+              categoryId: selectedCategory.value,
+              regionId: selectedRegionId.value,
+              typeId: selectedType.value);
         }
       }
     }
   }
+
   @override
   Widget build(BuildContext context) {
     final selectedRegion = ValueNotifier(S.of(context).region);
@@ -189,7 +197,7 @@ class _HomeViewState extends State<HomeView> {
                         },
                         child: Container(
                           padding:
-                          const EdgeInsetsDirectional.all(Dimensions.p8),
+                              const EdgeInsetsDirectional.all(Dimensions.p8),
                           decoration: BoxDecoration(
                             color: context.customColors.accentColor,
                             borderRadius: BorderRadius.all(
@@ -315,8 +323,10 @@ class _HomeViewState extends State<HomeView> {
                           ),
                         ),
                         child: GestureDetector(
-                          onTap: () =>
-                              IntentUtils.openBrowserURL(url: i.videoUrl ?? ""),
+                          onTap: () {
+                            IntentUtils.openBrowserURL(url: i.videoUrl ?? "");
+                            logI("videoUrl: ${i.videoUrl}");
+                          },
                           child: CachedNetworkImageWrapper(
                             imageUrl: i.images!.isNotEmpty
                                 ? "${ApiConstants.imageUrl}${i.images?[0].path ?? ""}"
@@ -368,8 +378,11 @@ class _HomeViewState extends State<HomeView> {
             state.maybeWhen(
               orElse: () {},
               success: (productTypes) {
-                productRentTypesCubit.productTypes=productTypes.data;
-                productRentTypesCubit.productTypes!.insert(0,  const ProductTypeDataModel(id: -1, nameAr: "الكل", nameEn: "All"));
+                productRentTypesCubit.productTypes = productTypes.data;
+                productRentTypesCubit.productTypes!.insert(
+                    0,
+                    const ProductTypeDataModel(
+                        id: -1, nameAr: "الكل", nameEn: "All"));
               },
             );
           },
@@ -416,18 +429,19 @@ class _HomeViewState extends State<HomeView> {
                                   child: GestureDetector(
                                     onTap: () {
                                       // productRentTypesCubit.productTypes
-                                        selectedType.value =
-                                            productTypes.data![index].id ??
-                                                1;
-                                        unitCubit.getCategoryProducts(
-                                            categoryId: selectedCategory.value,page: 1,regionId: selectedRegionId.value,typeId: selectedType.value);
-
+                                      selectedType.value =
+                                          productTypes.data![index].id ?? 1;
+                                      unitCubit.getCategoryProducts(
+                                          categoryId: selectedCategory.value,
+                                          page: 1,
+                                          regionId: selectedRegionId.value,
+                                          typeId: selectedType.value);
                                     },
                                     child: TypeContainer(
-                                            type: productTypes.data![index],
-                                            isSelected: selectedType.value ==
-                                                productTypes.data![index].id,
-                                          ),
+                                      type: productTypes.data![index],
+                                      isSelected: selectedType.value ==
+                                          productTypes.data![index].id,
+                                    ),
                                   ),
                                 );
                               },
@@ -506,7 +520,10 @@ class _HomeViewState extends State<HomeView> {
                       selectedRegion.value = region.nameEn!;
                       selectedRegionId.value = region.id!;
                       unitCubit.getCategoryProducts(
-                          categoryId: selectedCategory.value,page: 1,regionId: selectedRegionId.value,typeId: selectedType.value);
+                          categoryId: selectedCategory.value,
+                          page: 1,
+                          regionId: selectedRegionId.value,
+                          typeId: selectedType.value);
                     },
                     onSaved: (region) {
                       setState(() {
@@ -590,8 +607,6 @@ class _HomeViewState extends State<HomeView> {
     );
   }
 
-
-
   Widget _buildCategories(
       BuildContext context, ValueNotifier<num> selectedCategory) {
     final unitCubit = UnitCubit.get(context);
@@ -601,19 +616,21 @@ class _HomeViewState extends State<HomeView> {
         listener: (context, state) {
           final cubit = CategoriesCubit.get(context);
           state.maybeWhen(
-            orElse: () {},
-            success: (categories, currentPage, hasReachedMax) {
-              cubit.categoriesList=categories.data!.categoryList!;
-              cubit.categoriesList.insert(0, const CategoryDetailsModel(
-                id: -1,
-                nameAr: "الكل",
-                nameEn: "all",
-                image: "",
-                descriptionAr: "",
-                descriptionEn: "",
-              ),);
-            }
-          );
+              orElse: () {},
+              success: (categories, currentPage, hasReachedMax) {
+                cubit.categoriesList = categories.data!.categoryList!;
+                cubit.categoriesList.insert(
+                  0,
+                  const CategoryDetailsModel(
+                    id: -1,
+                    nameAr: "الكل",
+                    nameEn: "all",
+                    image: "",
+                    descriptionAr: "",
+                    descriptionEn: "",
+                  ),
+                );
+              });
         },
         builder: (context, state) {
           return state.maybeWhen(
@@ -655,9 +672,12 @@ class _HomeViewState extends State<HomeView> {
                           onTap: () {
                             selectedCategory.value = e.id ?? 1;
                             isEnd = false;
-                            nextPage=1;
+                            nextPage = 1;
                             unitCubit.getCategoryProducts(
-                                categoryId: e.id ?? 1,page: 1,regionId: selectedRegionId.value,typeId: selectedType.value);
+                                categoryId: e.id ?? 1,
+                                page: 1,
+                                regionId: selectedRegionId.value,
+                                typeId: selectedType.value);
                           },
                           child: CategoryContainer(
                             categoryDetails: e,
@@ -678,7 +698,6 @@ class _HomeViewState extends State<HomeView> {
       ),
     );
   }
-
 
   Widget _buildSearchBtn(BuildContext context, {required GlobalKey key}) {
     // final searchCubit = SearchCubit.get(context);
@@ -778,16 +797,13 @@ class _HomeViewState extends State<HomeView> {
                   valueListenable: selectedRegionId,
                   builder: (context, regionValue, _) {
                     // Filter units based on selectedType
-                    if(units.data!.unitDetails!.isEmpty){
-                      isEnd=true;
+                    if (units.data!.unitDetails!.isEmpty) {
+                      isEnd = true;
                     }
-                    if(nextPage==1) {
-                     filteredUnits = units.data!.unitDetails!;
-
-                    }else{
-
-                        filteredUnits.addAll(
-                            units.data!.unitDetails!);
+                    if (nextPage == 1) {
+                      filteredUnits = units.data!.unitDetails!;
+                    } else {
+                      filteredUnits.addAll(units.data!.unitDetails!);
                     }
                     isLoading = false;
 
@@ -798,10 +814,11 @@ class _HomeViewState extends State<HomeView> {
                             physics: const NeverScrollableScrollPhysics(),
                             itemCount: filteredUnits.length,
                             itemBuilder: (context, index) {
-                                return filteredUnits[index].owner == null ?const SizedBox.shrink(): UnitContainer(
-                                  unitDetails: filteredUnits[index],
-                                );
-
+                              return filteredUnits[index].owner == null
+                                  ? const SizedBox.shrink()
+                                  : UnitContainer(
+                                      unitDetails: filteredUnits[index],
+                                    );
                             },
                           )
                         : Padding(
@@ -835,10 +852,11 @@ class _HomeViewState extends State<HomeView> {
                             physics: const NeverScrollableScrollPhysics(),
                             itemCount: filteredUnits.length,
                             itemBuilder: (context, index) {
-
-                                return filteredUnits[index].owner == null ?const SizedBox.shrink(): UnitContainer(
-                                  unitDetails: filteredUnits[index],
-                                );
+                              return filteredUnits[index].owner == null
+                                  ? const SizedBox.shrink()
+                                  : UnitContainer(
+                                      unitDetails: filteredUnits[index],
+                                    );
                             },
                           )
                         : Padding(
@@ -872,10 +890,11 @@ class _HomeViewState extends State<HomeView> {
                             physics: const NeverScrollableScrollPhysics(),
                             itemCount: filteredUnits.length,
                             itemBuilder: (context, index) {
-
-                                return filteredUnits[index].owner == null ?const SizedBox.shrink(): UnitContainer(
-                                  unitDetails: filteredUnits[index],
-                                );
+                              return filteredUnits[index].owner == null
+                                  ? const SizedBox.shrink()
+                                  : UnitContainer(
+                                      unitDetails: filteredUnits[index],
+                                    );
                             },
                           )
                         : Padding(

@@ -131,33 +131,40 @@ class _UnitContainerState extends State<UnitContainer> {
                                 color: context.customColors.primaryColor,
                               )),
                         ),
-                        widget.unitDetails.category==null?const SizedBox.shrink():Positioned(
-                          bottom: 0,
-                          child: Container(
-                            padding:
-                                const EdgeInsetsDirectional.all(Dimensions.p4),
-                            margin:
-                                const EdgeInsetsDirectional.all(Dimensions.m16),
-                            decoration: BoxDecoration(
-                              color: AppColors.accentGold,
-                              borderRadius: BorderRadius.all(
-                                Radius.circular(
-                                  Dimensions.r8,
+                        widget.unitDetails.category == null
+                            ? const SizedBox.shrink()
+                            : Positioned(
+                                bottom: 0,
+                                child: Container(
+                                  padding: const EdgeInsetsDirectional.all(
+                                      Dimensions.p4),
+                                  margin: const EdgeInsetsDirectional.all(
+                                      Dimensions.m16),
+                                  decoration: BoxDecoration(
+                                    color: AppColors.accentGold,
+                                    borderRadius: BorderRadius.all(
+                                      Radius.circular(
+                                        Dimensions.r8,
+                                      ),
+                                    ),
+                                  ),
+                                  child: Center(
+                                    child: Text(
+                                      Intl.getCurrentLocale() == "en"
+                                          ? widget.unitDetails.category!
+                                                  .nameEn ??
+                                              ""
+                                          : widget.unitDetails.category!
+                                                  .nameAr ??
+                                              "",
+                                      style:
+                                          CustomTextStyle.kTextStyleF8.copyWith(
+                                        color: context.customColors.onPrimary,
+                                      ),
+                                    ),
+                                  ),
                                 ),
                               ),
-                            ),
-                            child: Center(
-                              child: Text(
-                                Intl.getCurrentLocale() == "en"
-                                    ? widget.unitDetails.category!.nameEn ?? ""
-                                    : widget.unitDetails.category!.nameAr ?? "",
-                                style: CustomTextStyle.kTextStyleF8.copyWith(
-                                  color: context.customColors.onPrimary,
-                                ),
-                              ),
-                            ),
-                          ),
-                        ),
                       ],
                     ),
                     hGap5,
@@ -175,16 +182,13 @@ class _UnitContainerState extends State<UnitContainer> {
                       child: Center(
                         child: Text(
                           widget.unitDetails.productTypeId == 2
-                              ? "${shortCurrencyFormat(
-                              S.of(context).iqd,
-                              S.of(context).iqd,
-                              "ar_IQ",
-                              double.parse(widget.unitDetails.price ?? "0"))}/${S.of(context).month}"
+                              ? "${shortCurrencyFormat(S.of(context).iqd, S.of(context).iqd, "ar_IQ", double.parse(widget.unitDetails.price ?? "0"))}/${S.of(context).month}"
                               : shortCurrencyFormat(
-                              S.of(context).iqd,
-                              S.of(context).iqd,
-                              "ar_IQ",
-                              double.parse(widget.unitDetails.price ?? "0")),
+                                  S.of(context).iqd,
+                                  S.of(context).iqd,
+                                  "ar_IQ",
+                                  double.parse(
+                                      widget.unitDetails.price ?? "0")),
                           style: CustomTextStyle.kTextStyleF16.copyWith(
                             color: context.customColors.onPrimary,
                           ),
@@ -269,7 +273,7 @@ class _UnitContainerState extends State<UnitContainer> {
               widget.unitDetails.owner?.phone ?? "+0123456789",
               widget.unitDetails.description ?? "",
               widget.unitDetails.price ?? "0",
-              widget.unitDetails.shareNumber,
+              widget.unitDetails.id ?? 0,
               "${widget.unitDetails.owner?.firstName ?? ""} ${widget.unitDetails.owner?.lastName ?? ""}",
             ),
           ],
@@ -280,7 +284,14 @@ class _UnitContainerState extends State<UnitContainer> {
 }
 
 Widget _infoBottomContainer(
-    BuildContext context, DateTime? createdAt, num? id, String phone, String description, String price,int? shareNumber,String? ownerName) {
+    BuildContext context,
+    DateTime? createdAt,
+    num? id,
+    String phone,
+    String description,
+    String price,
+    num? shareNumber,
+    String? ownerName) {
   return Container(
     padding: const EdgeInsetsDirectional.symmetric(
         horizontal: Dimensions.p8, vertical: Dimensions.p4),
@@ -295,21 +306,22 @@ Widget _infoBottomContainer(
     child: Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        // Expanded(
-        //   child: Column(
-        //     children: [
-        //       Icon(
-        //         Icons.person,
-        //         size: 20.sp,
-        //       ),
-        //       hGap5,
-        //       Text(
-        //         ownerName??
-        //             "",
-        //       ),
-        //     ],
-        //   ),
-        // ),
+        ownerName != null || ownerName != ""
+            ? Expanded(
+                child: Column(
+                  children: [
+                    Icon(
+                      Icons.person,
+                      size: 20.sp,
+                    ),
+                    hGap5,
+                    Text(
+                      ownerName ?? "",
+                    ),
+                  ],
+                ),
+              )
+            : const SizedBox.shrink(),
         Expanded(
           child: Column(
             children: [
@@ -341,13 +353,12 @@ Widget _infoBottomContainer(
         GestureDetector(
           onTap: () {
             final String phoneNumber = phone;
-            final String message = S.of(context).whatsappMessage(description, price, id!);
-            final String encodedMessage =
-            Uri.encodeComponent(message);
+            final String message =
+                S.of(context).whatsappMessage(description, price, id!);
+            final String encodedMessage = Uri.encodeComponent(message);
 
             IntentUtils.openBrowserURL(
-                url:
-                "https://wa.me/$phoneNumber?text=$encodedMessage");
+                url: "https://wa.me/$phoneNumber?text=$encodedMessage");
           },
           child: Container(
             padding: const EdgeInsetsDirectional.symmetric(
