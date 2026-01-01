@@ -274,7 +274,9 @@ class _UnitContainerState extends State<UnitContainer> {
               widget.unitDetails.description ?? "",
               widget.unitDetails.price ?? "0",
               widget.unitDetails.id ?? 0,
-              "${widget.unitDetails.owner?.firstName ?? ""} ${widget.unitDetails.owner?.lastName ?? ""}",
+              widget.unitDetails.owner?.role == "real estate office"
+                  ? widget.unitDetails.owner?.officeName ?? ""
+                  : "${widget.unitDetails.owner?.firstName ?? ""} ${widget.unitDetails.owner?.lastName ?? ""}",
             ),
           ],
         ),
@@ -306,24 +308,29 @@ Widget _infoBottomContainer(
     child: Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        ownerName != null || ownerName != ""
-            ? Expanded(
-                child: Column(
-                  children: [
-                    Icon(
-                      Icons.person,
-                      size: 20.sp,
-                    ),
-                    hGap5,
-                    Text(
-                      ownerName,
-                    ),
-                  ],
+        if (ownerName != null && ownerName.trim().isNotEmpty)
+          Expanded(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(
+                  Icons.person,
+                  size: 20.sp,
                 ),
-              )
-            : const SizedBox.shrink(),
+                hGap5,
+                Text(
+                  ownerName,
+                  textAlign: TextAlign.center,
+                  style: CustomTextStyle.kTextStyleF15,
+                ),
+              ],
+            ),
+          ),
         Expanded(
           child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            mainAxisSize: MainAxisSize.min,
             children: [
               Icon(
                 MdiIcons.timerOutline,
@@ -335,18 +342,27 @@ Widget _infoBottomContainer(
                       DateFormatType.timeAgo,
                     ) ??
                     "",
+                textAlign: TextAlign.center,
+                style: CustomTextStyle.kTextStyleF15,
               ),
             ],
           ),
         ),
         Expanded(
           child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            mainAxisSize: MainAxisSize.min,
             children: [
               Icon(
                 MdiIcons.share,
+                size: 20.sp,
               ),
               hGap5,
-              Text("# $shareNumber"),
+              Text(
+                "#$shareNumber",
+                textAlign: TextAlign.center,
+                style: CustomTextStyle.kTextStyleF15,
+              ),
             ],
           ),
         ),
