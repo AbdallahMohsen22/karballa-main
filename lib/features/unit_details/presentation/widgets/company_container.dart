@@ -7,7 +7,10 @@ import '../../../../gen/assets.gen.dart';
 
 class CompanyContainer extends StatelessWidget {
   final OwnerEntity owner;
-  const CompanyContainer({required this.owner, super.key,});
+  const CompanyContainer({
+    required this.owner,
+    super.key,
+  });
 
   @override
   Widget build(BuildContext context) {

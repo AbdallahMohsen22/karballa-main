@@ -35,15 +35,14 @@ class UnitModel extends UnitEntity {
   @JsonKey(name: "data", includeFromJson: true, includeToJson: false)
   final UnitDataModel? data;
 
-  const UnitModel({
-    this.page,
-    this.productTypeId,
-    this.categoryId,
-    this.success,
-    this.message,
-    this.data,
-    this.regionId
-  });
+  const UnitModel(
+      {this.page,
+      this.productTypeId,
+      this.categoryId,
+      this.success,
+      this.message,
+      this.data,
+      this.regionId});
 
   factory UnitModel.fromJson(Map<String, dynamic> json) =>
       _$UnitModelFromJson(json);

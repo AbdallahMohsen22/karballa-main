@@ -164,6 +164,8 @@ class LocationEntity extends Equatable {
 class OwnerEntity extends Equatable {
   final String? firstName;
   final String? lastName;
+  final String? officeName;
+  final String? role;
   final String? phone;
   final num? id;
 
@@ -172,12 +174,16 @@ class OwnerEntity extends Equatable {
     this.lastName,
     this.phone,
     this.id,
+    this.officeName,
+    this.role,
   });
 
   @override
   List<Object?> get props => [
         firstName,
         lastName,
+        officeName,
+        role,
         phone,
         id,
       ];
