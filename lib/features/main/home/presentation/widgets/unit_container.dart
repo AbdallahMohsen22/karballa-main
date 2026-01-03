@@ -134,8 +134,10 @@ class _UnitContainerState extends State<UnitContainer> {
                         widget.unitDetails.category == null
                             ? const SizedBox.shrink()
                             : Positioned(
-                                bottom: 0,
+                                bottom: -10,
                                 child: Container(
+                                  width: 70.w,
+                                  height: 30.h,
                                   padding: const EdgeInsetsDirectional.all(
                                       Dimensions.p4),
                                   margin: const EdgeInsetsDirectional.all(
@@ -158,7 +160,7 @@ class _UnitContainerState extends State<UnitContainer> {
                                                   .nameAr ??
                                               "",
                                       style:
-                                          CustomTextStyle.kTextStyleF8.copyWith(
+                                          CustomTextStyle.kTextStyleF15.copyWith(
                                         color: context.customColors.onPrimary,
                                       ),
                                     ),
