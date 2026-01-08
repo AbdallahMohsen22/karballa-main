@@ -275,7 +275,7 @@ class _UnitContainerState extends State<UnitContainer> {
               widget.unitDetails.owner?.phone ?? "+0123456789",
               widget.unitDetails.description ?? "",
               widget.unitDetails.price ?? "0",
-              widget.unitDetails.id ?? 0,
+              widget.unitDetails.shareNumber ?? 0,
               widget.unitDetails.owner?.role == "real estate office"
                   ? widget.unitDetails.owner?.officeName ?? ""
                   : "${widget.unitDetails.owner?.firstName ?? ""} ${widget.unitDetails.owner?.lastName ?? ""}",
@@ -361,7 +361,7 @@ Widget _infoBottomContainer(
               ),
               hGap5,
               Text(
-                "#$shareNumber",
+                "# ${shareNumber ?? 0}",
                 textAlign: TextAlign.center,
                 style: CustomTextStyle.kTextStyleF15,
               ),
