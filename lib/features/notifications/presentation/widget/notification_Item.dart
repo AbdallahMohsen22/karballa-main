@@ -37,40 +37,45 @@ class NotificationItem extends StatelessWidget {
         ),
         child: Row(
           children: [
-            ClipRRect(
-              borderRadius: BorderRadius.all(
-                Radius.circular(
-                  Dimensions.r25,
+            Expanded(
+              child: ClipRRect(
+                borderRadius: BorderRadius.all(
+                  Radius.circular(
+                    Dimensions.r25,
+                  ),
                 ),
-              ),
-              child: Image.asset(
-                AppImages.images.appIconAndroid.path,
-                height: context.queryHeight * 0.1,
-                width: context.queryWidth * 0.2,
-                fit: BoxFit.cover,
+                child: Image.asset(
+                  AppImages.images.appIconAndroid.path,
+                  height: context.queryHeight * 0.1,
+                  width: context.queryWidth * 0.2,
+                  fit: BoxFit.cover,
+                ),
               ),
             ),
             wGap10,
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  notification.subject ?? "",
-                  style: CustomTextStyle.kTextStyleF18,
-                ),
-                Text(
-                  notification.message ?? "",
-                  style: CustomTextStyle.kTextStyleF14,
-                ),
-                Text(
-                  notification.createdAt?.stringFormat(DateFormatType.fullDayMonthYearDateTime) ?? "",
-                  style: CustomTextStyle.kTextStyleF12.copyWith(
-                    color: context.customColors.onPrimarySubtitle,
+            Expanded(
+              flex: 2,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    notification.subject ?? "",
+                    style: CustomTextStyle.kTextStyleF18,
                   ),
-                textAlign: TextAlign.end,
-                ),
+                  Text(
+                    notification.message ?? "",
+                    style: CustomTextStyle.kTextStyleF14,
+                  ),
+                  Text(
+                    notification.createdAt?.stringFormat(DateFormatType.fullDayMonthYearDateTime) ?? "",
+                    style: CustomTextStyle.kTextStyleF12.copyWith(
+                      color: context.customColors.onPrimarySubtitle,
+                    ),
+                  textAlign: TextAlign.end,
+                  ),
 
-              ],
+                ],
+              ),
             )
           ],
         ),

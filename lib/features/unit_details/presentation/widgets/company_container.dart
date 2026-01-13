@@ -37,7 +37,9 @@ class CompanyContainer extends StatelessWidget {
               ),
               wGap20,
               Text(
-                "${owner.firstName ?? ""} ${owner.lastName ?? ""}",
+                owner.role == "real estate office"
+                    ? owner.officeName ?? ""
+                    : "${owner.firstName ?? ""} ${owner.lastName ?? ""}",
                 style: CustomTextStyle.kTextStyleF14.copyWith(
                   color: context.customColors.onSecondary,
                 ),

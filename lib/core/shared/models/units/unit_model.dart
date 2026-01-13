@@ -199,6 +199,10 @@ class OwnerModel extends OwnerEntity {
   final String? firstName;
   @JsonKey(name: "last_name", includeFromJson: true, includeToJson: false)
   final String? lastName;
+  @JsonKey(name: "office_name", includeFromJson: true, includeToJson: false)
+  final String? officeName;
+  @JsonKey(name: "role", includeFromJson: true, includeToJson: false)
+  final String? role;
   @JsonKey(name: "phone", includeFromJson: true, includeToJson: false)
   final String? phone;
   @JsonKey(name: "id", includeFromJson: true, includeToJson: false)
@@ -207,12 +211,27 @@ class OwnerModel extends OwnerEntity {
   const OwnerModel({
     this.firstName,
     this.lastName,
+    this.officeName,
+    this.role,
     this.phone,
     this.id,
-  });
+  }) : super(
+          firstName: firstName,
+          lastName: lastName,
+          officeName: officeName,
+          role: role,
+          phone: phone,
+          id: id,
+        );
 
-  factory OwnerModel.fromJson(Map<String, dynamic> json) =>
-      _$OwnerModelFromJson(json);
+  factory OwnerModel.fromJson(Map<String, dynamic> json) => OwnerModel(
+        firstName: json['first_name'] as String?,
+        lastName: json['last_name'] as String?,
+        officeName: json['office_name'] as String?,
+        role: json['role'] as String?,
+        phone: json['phone'] as String?,
+        id: json['id'] as num?,
+      );
 
   Map<String, dynamic> toJson() => _$OwnerModelToJson(this);
 }

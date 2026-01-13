@@ -134,8 +134,10 @@ class _UnitContainerState extends State<UnitContainer> {
                         widget.unitDetails.category == null
                             ? const SizedBox.shrink()
                             : Positioned(
-                                bottom: 0,
+                                bottom: -10,
                                 child: Container(
+                                  width: 70.w,
+                                  height: 30.h,
                                   padding: const EdgeInsetsDirectional.all(
                                       Dimensions.p4),
                                   margin: const EdgeInsetsDirectional.all(
@@ -158,7 +160,7 @@ class _UnitContainerState extends State<UnitContainer> {
                                                   .nameAr ??
                                               "",
                                       style:
-                                          CustomTextStyle.kTextStyleF8.copyWith(
+                                          CustomTextStyle.kTextStyleF15.copyWith(
                                         color: context.customColors.onPrimary,
                                       ),
                                     ),
@@ -273,8 +275,10 @@ class _UnitContainerState extends State<UnitContainer> {
               widget.unitDetails.owner?.phone ?? "+0123456789",
               widget.unitDetails.description ?? "",
               widget.unitDetails.price ?? "0",
-              widget.unitDetails.id ?? 0,
-              "${widget.unitDetails.owner?.firstName ?? ""} ${widget.unitDetails.owner?.lastName ?? ""}",
+              widget.unitDetails.shareNumber ?? 0,
+              widget.unitDetails.owner?.role == "real estate office"
+                  ? widget.unitDetails.owner?.officeName ?? ""
+                  : "${widget.unitDetails.owner?.firstName ?? ""} ${widget.unitDetails.owner?.lastName ?? ""}",
             ),
           ],
         ),
@@ -306,24 +310,29 @@ Widget _infoBottomContainer(
     child: Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        ownerName != null || ownerName != ""
-            ? Expanded(
-                child: Column(
-                  children: [
-                    Icon(
-                      Icons.person,
-                      size: 20.sp,
-                    ),
-                    hGap5,
-                    Text(
-                      ownerName ?? "",
-                    ),
-                  ],
+        if (ownerName != null && ownerName.trim().isNotEmpty)
+          Expanded(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(
+                  Icons.person,
+                  size: 20.sp,
                 ),
-              )
-            : const SizedBox.shrink(),
+                hGap5,
+                Text(
+                  ownerName,
+                  textAlign: TextAlign.center,
+                  style: CustomTextStyle.kTextStyleF15,
+                ),
+              ],
+            ),
+          ),
         Expanded(
           child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            mainAxisSize: MainAxisSize.min,
             children: [
               Icon(
                 MdiIcons.timerOutline,
@@ -335,18 +344,27 @@ Widget _infoBottomContainer(
                       DateFormatType.timeAgo,
                     ) ??
                     "",
+                textAlign: TextAlign.center,
+                style: CustomTextStyle.kTextStyleF15,
               ),
             ],
           ),
         ),
         Expanded(
           child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            mainAxisSize: MainAxisSize.min,
             children: [
               Icon(
                 MdiIcons.share,
+                size: 20.sp,
               ),
               hGap5,
-              Text("# $shareNumber"),
+              Text(
+                "# ${shareNumber ?? 0}",
+                textAlign: TextAlign.center,
+                style: CustomTextStyle.kTextStyleF15,
+              ),
             ],
           ),
         ),
