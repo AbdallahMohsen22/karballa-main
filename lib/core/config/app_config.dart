@@ -57,28 +57,32 @@ class AppConfig extends ApplicationConfig {
     // Set Flutter error handling
     FlutterError.onError = (FlutterErrorDetails details) {
       logFlutterError(details);
-      FirebaseCrashlytics.instance
-          .recordError(details.exception, details.stack, fatal: true,
-          reason: details.summary,
-          information: ["Flutter Error"],
-          );
+      FirebaseCrashlytics.instance.recordError(
+        details.exception,
+        details.stack,
+        fatal: true,
+        reason: details.summary,
+        information: ["Flutter Error"],
+      );
     };
 
     // Set platform-level error handling
     PlatformDispatcher.instance.onError = (error, stack) {
       FirebaseCrashlytics.instance.recordError(
-        error, stack, fatal: true,
-        );
+        error,
+        stack,
+        fatal: true,
+      );
       return true;
     };
 
     // Enable Crashlytics based on the platform
     if (UniversalPlatform.isAndroid) {
       await FirebaseCrashlytics.instance.setCrashlyticsCollectionEnabled(true);
-      FirebaseResources().android();
+      await FirebaseResources().android();
     } else if (UniversalPlatform.isIOS) {
       await FirebaseCrashlytics.instance.setCrashlyticsCollectionEnabled(true);
-      FirebaseResources().ios();
+      await FirebaseResources().ios();
     }
   }
-  }
+}

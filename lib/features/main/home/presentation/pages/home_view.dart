@@ -42,18 +42,26 @@ class _HomeViewState extends State<HomeView> {
   GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
 
   Future<void> verifyVersion(BuildContext context) async {
+    logI("Verifying app version...");
     await AppVersionUpdate.checkForUpdates(
       appleId: '6742713156',
       playStoreId: 'com.coddiv.karballa',
     ).then((result) async {
+      logI(
+          "Update check result: canUpdate=${result.canUpdate}, storeVersion=${result.storeVersion}");
       if (result.canUpdate!) {
+        logW("New version available! Showing update screen...");
         await AppVersionUpdate.showPageUpdate(
           context: context,
           appVersionResult: result,
           mandatory: true,
           page: UpdateAppScreen(result: result),
         );
+      } else {
+        logI("App is up to date.");
       }
+    }).catchError((error) {
+      logE("Error checking for updates: $error");
     });
   }
 

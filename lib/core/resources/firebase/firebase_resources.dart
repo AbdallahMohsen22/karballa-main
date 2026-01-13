@@ -10,55 +10,35 @@ class FirebaseResources {
   }
 
   Future<void> android() async {
-    FirebaseMessaging.instance.requestPermission();
     final FirebaseMessaging messaging = FirebaseMessaging.instance;
+
+    // Request permission (mostly for Android 13+)
+    await messaging.requestPermission();
+
     AppVars.fcmToken = await messaging.getToken();
-    logI("Device Token: ${AppVars.fcmToken}");
+    logI("Android Device Token: ${AppVars.fcmToken}");
 
     FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
-    FirebaseMessaging.onMessageOpenedApp.listen((message) {
-      logW("onMessageOpenedApp: ${message.data}");
-      if (message.data["product_id"] == null) {
-        navigatorKey.currentState!.context.pushNamed(notificationsPageRoute);
-      } else {
-        navigatorKey.currentState!.context.pushNamed(
-          unitDetailsPageRoute,
-          arguments: UnitDetailsArgs(
-            unitDetails: UnitDetailsEntity(
-              id: int.parse(
-                message.data["product_id"],
-              ),
-            ),
-          ),
-        );
-      }
-    });
-    FirebaseMessaging.instance
-        .getInitialMessage()
-        .then((RemoteMessage? message) {
-      if (message != null) {
-        logW("getInitialMessage: ${message.data}");
-        if (message.data["product_id"] == null) {
-          navigatorKey.currentState!.context.pushNamed(notificationsPageRoute);
-        } else {
-          navigatorKey.currentState!.context.pushNamed(
-            unitDetailsPageRoute,
-            arguments: UnitDetailsArgs(
-              unitDetails: UnitDetailsEntity(
-                id: int.parse(
-                  message.data["product_id"],
-                ),
-              ),
-            ),
-          );
-        }
-      }
-    });
+    _setupInteractions();
   }
 
   Future<void> ios() async {
     final FirebaseMessaging messaging = FirebaseMessaging.instance;
-    final NotificationSettings settings = await messaging.requestPermission();
+
+    // Essential for iOS foreground notifications
+    await messaging.setForegroundNotificationPresentationOptions(
+      alert: true,
+      badge: true,
+      sound: true,
+    );
+
+    final NotificationSettings settings = await messaging.requestPermission(
+      alert: true,
+      badge: true,
+      sound: true,
+      provisional: false,
+    );
+
     if (settings.authorizationStatus == AuthorizationStatus.authorized) {
       logI('User granted permission');
     } else if (settings.authorizationStatus ==
@@ -68,47 +48,50 @@ class FirebaseResources {
       logE('User declined or has not accepted permission');
     }
 
-    AppVars.fcmToken = await messaging.getToken();
-    logI("Device Token: ${AppVars.fcmToken}");
+    // On iOS, we might need to wait for APNS token
+    String? token = await messaging.getToken();
+    if (token == null) {
+      // Retry once if token is null
+      await Future.delayed(const Duration(seconds: 2));
+      token = await messaging.getToken();
+    }
+
+    AppVars.fcmToken = token;
+    logI("iOS Device Token: ${AppVars.fcmToken}");
 
     FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
-    FirebaseMessaging.onMessageOpenedApp.listen((message) {
-      logW("onMessageOpenedApp: ${message.data}");
-      if (message.data["product_id"] == null) {
-        navigatorKey.currentState!.context.pushNamed(notificationsPageRoute);
-      } else {
-        navigatorKey.currentState!.context.pushNamed(
-          unitDetailsPageRoute,
-          arguments: UnitDetailsArgs(
-            unitDetails: UnitDetailsEntity(
-              id: int.parse(
-                message.data["product_id"],
-              ),
-            ),
-          ),
-        );
-      }
-    });
+    _setupInteractions();
+  }
+
+  void _setupInteractions() {
+    FirebaseMessaging.onMessageOpenedApp.listen(_handleMessage);
     FirebaseMessaging.instance
         .getInitialMessage()
         .then((RemoteMessage? message) {
       if (message != null) {
-        logW("getInitialMessage: ${message.data}");
-        if (message.data["product_id"] == null) {
-          navigatorKey.currentState!.context.pushNamed(notificationsPageRoute);
-        } else {
-          navigatorKey.currentState!.context.pushNamed(
-            unitDetailsPageRoute,
-            arguments: UnitDetailsArgs(
-              unitDetails: UnitDetailsEntity(
-                id: int.parse(
-                  message.data["product_id"],
-                ),
-              ),
-            ),
-          );
-        }
+        _handleMessage(message);
       }
     });
+
+    // Also handle foreground messages
+    FirebaseMessaging.onMessage.listen((RemoteMessage message) {
+      logI("Foreground Message: ${message.notification?.title}");
+    });
+  }
+
+  void _handleMessage(RemoteMessage message) {
+    logW("Notification Interaction: ${message.data}");
+    if (message.data["product_id"] == null) {
+      navigatorKey.currentState?.context.pushNamed(notificationsPageRoute);
+    } else {
+      navigatorKey.currentState?.context.pushNamed(
+        unitDetailsPageRoute,
+        arguments: UnitDetailsArgs(
+          unitDetails: UnitDetailsEntity(
+            id: int.tryParse(message.data["product_id"].toString()) ?? 0,
+          ),
+        ),
+      );
+    }
   }
 }

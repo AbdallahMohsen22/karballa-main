@@ -133,6 +133,7 @@ dependencies:
   rename: ^3.0.2
   flutter_phoenix: ^1.1.1
   share_plus: ^10.1.4
+  app_version_update: ^6.0.0
 
 dev_dependencies:
   # Core Flutter Dependencies
@@ -149,7 +150,6 @@ dev_dependencies:
   injectable_generator: ^2.6.2 # Dependency injection code generator
   retrofit_generator: ^8.2.1 # Generator for Retrofit-based HTTP client
   flutter_gen_runner: ^5.8.0 # Code generator for assets, fonts, and colors
-  app_version_update: ^6.0.0
 
 
   # Web Support

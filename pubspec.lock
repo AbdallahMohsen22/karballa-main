@@ -98,7 +98,7 @@ packages:
     source: hosted
     version: "1.0.4"
   app_version_update:
-    dependency: "direct dev"
+    dependency: "direct main"
     description:
       name: app_version_update
       sha256: "9277bd6539b4ced74fbcabd5d6aba47b183b2f0ebc56e1d2689be0e6025ab458"

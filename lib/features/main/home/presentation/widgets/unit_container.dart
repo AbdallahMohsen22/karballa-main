@@ -316,7 +316,7 @@ Widget _infoBottomContainer(
                     ),
                     hGap5,
                     Text(
-                      ownerName,
+                      ownerName ?? "",
                     ),
                   ],
                 ),
