@@ -159,8 +159,8 @@ class _UnitContainerState extends State<UnitContainer> {
                                           : widget.unitDetails.category!
                                                   .nameAr ??
                                               "",
-                                      style:
-                                          CustomTextStyle.kTextStyleF15.copyWith(
+                                      style: CustomTextStyle.kTextStyleF15
+                                          .copyWith(
                                         color: context.customColors.onPrimary,
                                       ),
                                     ),
@@ -310,25 +310,22 @@ Widget _infoBottomContainer(
     child: Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        if (ownerName != null && ownerName.trim().isNotEmpty)
-          Expanded(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Icon(
-                  Icons.person,
-                  size: 20.sp,
+        ownerName != null || ownerName != ""
+            ? Expanded(
+                child: Column(
+                  children: [
+                    Icon(
+                      Icons.person,
+                      size: 20.sp,
+                    ),
+                    hGap5,
+                    Text(
+                      ownerName ?? "",
+                    ),
+                  ],
                 ),
-                hGap5,
-                Text(
-                  ownerName,
-                  textAlign: TextAlign.center,
-                  style: CustomTextStyle.kTextStyleF15,
-                ),
-              ],
-            ),
-          ),
+              )
+            : const SizedBox.shrink(),
         Expanded(
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
