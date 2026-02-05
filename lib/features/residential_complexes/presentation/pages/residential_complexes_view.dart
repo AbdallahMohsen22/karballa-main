@@ -1,76 +1,76 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:karballa/features/residential_complexes/domain/entities/residential_complexes_entity.dart';
-import 'package:karballa/features/residential_complexes/presentation/widgets/residential_complexes_item.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
 import '../../../../core/core.dart';
 import '../../../../generated/l10n.dart';
+import 'package:karballa/features/residential_complexes/presentation/widgets/residential_complex_container.dart';
 import '../manager/residential_complexes_cubit.dart';
+
 class ResidentialComplexesView extends StatelessWidget {
   const ResidentialComplexesView({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: SafeArea(child: Stack(
-        alignment: Alignment.topCenter,
-        children: [
-          BlocBuilder<ResidentialComplexesCubit, ResidentialComplexesState>(
-            builder: (context, state) {
-              final officesCubit = ResidentialComplexesCubit.get(context);
-              return state.maybeWhen(
-                loading: () {
-                  return const StateLoadingWidget();
+      body: BlocBuilder<ResidentialComplexesCubit, ResidentialComplexesState>(
+        builder: (context, state) {
+          final officesCubit = ResidentialComplexesCubit.get(context);
+          return Column(
+            children: [
+              CustomAppBar(
+                title: S.of(context).residentialComplexes,
+                onTap: () {
+                  context.pop(null);
                 },
-                success: (realEstateEntity, currentPage, hasReachedMax) {
-                  final offices = realEstateEntity.data?.officesList ?? [];
-                  return Column(
-                    children: [
-                      hGap120,
-                      Expanded(
-                        child: ListView.builder(
-
-                          itemCount: offices.length + (hasReachedMax ? 0 : 1),
-                          itemBuilder: (context, index) {
-                            if (index < offices.length) {
-                              final office = offices[index];
-                              return ResidentialComplexesItem(
-                                residentialComplexesDetailsEntity: office,
-                              );
-                            } else {
-                              officesCubit.loadMoreCategories();
-                              return ListView.builder(
-                                itemCount: 15 ,
-                                itemBuilder: (context, index) {
-                                  return const Skeletonizer(
-                                    child: ResidentialComplexesItem(
-                                      residentialComplexesDetailsEntity: ResidentialComplexesDetailsEntity(
-                                        id: 0,
-                                        image: ""
-                                      ),
-                                    ),
-                                  );
-                                },
-                              );
-                            }
-
-                          },
-                        ),
+              ),
+              state.maybeWhen(
+                loading: () => const Expanded(child: StateLoadingWidget()),
+                error: (failure) =>
+                    Expanded(child: StateErrorWidget(failure: failure)),
+                success: (residentialComplexes, currentPage, hasReachedMax) {
+                  final complexes =
+                      residentialComplexes.data?.officesList ?? [];
+                  return Expanded(
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: Dimensions.p16,
                       ),
-                    ],
+                      child: ListView.builder(
+                        itemCount: complexes.length + (hasReachedMax ? 0 : 5),
+                        itemBuilder: (context, index) {
+                          if (index < complexes.length) {
+                            return ResidentialComplexContainer(
+                              residentialComplexDetails: complexes[index],
+                            );
+                          } else {
+                            if (index == complexes.length && !hasReachedMax) {
+                              officesCubit.loadMoreCategories();
+                            }
+                            return Skeletonizer(
+                              enabled: true,
+                              child: ResidentialComplexContainer(
+                                residentialComplexDetails:
+                                    ResidentialComplexesDetailsEntity(
+                                  id: 0,
+                                  image: "",
+                                  location: null,
+                                ),
+                              ),
+                            );
+                          }
+                        },
+                      ),
+                    ),
                   );
                 },
-                error: (failure) => StateErrorWidget(failure: failure),
                 orElse: () => const SizedBox.shrink(),
-              );
-            },
-          ),
-          CustomAppBar(
-            title: S.of(context).realEstates,
-            onTap: () => context.pop(null),
-          ),
-        ],
-      ),),);
+              )
+            ],
+          );
+        },
+      ),
+    );
   }
 }

@@ -502,5 +502,6 @@
   "invalidPhoneNumber": "Invalid Phone Number",
   "rented": "It was rented",
   "enterYoutubeLinkHere": "Enter youtube link here",
+  "location": "Location",
   "ownershipType": "Ownership Type"
 }

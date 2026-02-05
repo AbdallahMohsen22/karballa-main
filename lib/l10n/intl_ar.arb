@@ -504,6 +504,7 @@
   "phoneNumberIsRequired": "رقم الجوال مطلوب",
   "invalidPhoneNumber": "رقم الجوال غير صالح",
   "rented": "تم تأجيره",
+  "location": "الموقع",
   "enterYoutubeLinkHere": "ادخل رابط اليوتيوب هنا",
   "ownershipType": "نوع الملكية"
 

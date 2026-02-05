@@ -58,6 +58,10 @@ ResidentialComplexesDetailsModel _$ResidentialComplexesDetailsModelFromJson(
       posts: (json['posts'] as List<dynamic>?)
           ?.map((e) => PostModel.fromJson(e as Map<String, dynamic>))
           .toList(),
+      videoUrl: json['video_url'] as String?,
+      location: json['location'] == null
+          ? null
+          : LocationModel.fromJson(json['location'] as Map<String, dynamic>),
     );
 
 Map<String, dynamic> _$ResidentialComplexesDetailsModelToJson(

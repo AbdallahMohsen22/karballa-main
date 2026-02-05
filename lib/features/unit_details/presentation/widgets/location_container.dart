@@ -28,98 +28,88 @@ class _LocationContainerState extends State<LocationContainer> {
   }
 
   void fetchAddress() {
-    setState(() {
-      addressFuture = UnitCubit.get(context).getAddressFromLatLng(num.parse(widget.location.lat ?? ""), num.parse(widget.location.long ?? ""));
-    });
+    final lat = double.tryParse(widget.location.lat ?? "");
+    final long = double.tryParse(widget.location.long ?? "");
+    if (lat != null && long != null) {
+      setState(() {
+        addressFuture = UnitCubit.get(context).getAddressFromLatLng(lat, long);
+      });
+    }
   }
+
   @override
   Widget build(BuildContext context) {
+    final lat = double.tryParse(widget.location.lat ?? "");
+    final long = double.tryParse(widget.location.long ?? "");
+
     return Column(
       children: [
-        Row(
-          children: [
-            Container(
-              height: 50.r,
-              width: 50.r,
-              decoration: BoxDecoration(
-                color: context.customColors.primaryColor.shade100,
-                shape: BoxShape.circle,
-              ),
-              child: Icon(MdiIcons.mapMarker, size: 20.r),
-            ),
-            wGap10,
-            FutureBuilder(
-              future: addressFuture,
-              builder: (context, snapshot) => ConstrainedBox(
-                constraints: BoxConstraints(maxWidth: context.queryWidth * 0.7),
-                child: Text(
-                  snapshot.data ?? "",
-                  style: CustomTextStyle.kTextStyleF15.copyWith(
-                    color: context.customColors.onPrimarySubtitle,
-                  ),
-                  overflow: TextOverflow.visible,
-                  softWrap: true,
-                ),
-              ),
-            ),
-          ],
-        ),
-        /*hGap10,
-        Container(
-          padding: const EdgeInsetsDirectional.all(Dimensions.p10),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.all(
-              Radius.circular(
-                Dimensions.r25,
-              ),
-            ),
-            border: Border.all(
-              color: context.customColors.primaryColor.shade100,
-            ),
-          ),
+        GestureDetector(
+          onTap: () {
+            final lat = widget.location.lat ?? "0";
+            final long = widget.location.long ?? "0";
+            IntentUtils.openBrowserURL(
+                url:
+                    "https://www.google.com/maps/search/?api=1&query=$lat,$long");
+          },
           child: Row(
             children: [
-              Icon(MdiIcons.mapMarker, size: 20.r),
+              Container(
+                height: 50.r,
+                width: 50.r,
+                decoration: BoxDecoration(
+                  color: context.customColors.primaryColor.shade100,
+                  shape: BoxShape.circle,
+                ),
+                child: Icon(MdiIcons.mapMarker, size: 20.r),
+              ),
               wGap10,
-              Text(
-                S.of(context).awayFromYourLocation("2.5 KM"),
-                style: CustomTextStyle.kTextStyleF12.copyWith(
-                  color: context.customColors.onPrimarySubtitle,
-                  fontWeight: Dimensions.w700Bold,
+              FutureBuilder(
+                future: addressFuture,
+                builder: (context, snapshot) => ConstrainedBox(
+                  constraints:
+                      BoxConstraints(maxWidth: context.queryWidth * 0.7),
+                  child: Text(
+                    snapshot.data ?? "",
+                    style: CustomTextStyle.kTextStyleF15.copyWith(
+                      color: context.customColors.onPrimarySubtitle,
+                    ),
+                    overflow: TextOverflow.visible,
+                    softWrap: true,
+                  ),
                 ),
               ),
             ],
           ),
-        ),*/
+        ),
         hGap10,
-        SizedBox(
-          height: context.queryHeight * 0.3,
-          width: double.infinity,
-          child: ClipRRect(
-            borderRadius: BorderRadius.all(Radius.circular(Dimensions.r25,),),
-            child: GoogleMap(
-              initialCameraPosition: CameraPosition(
-                target: LatLng(
-                  double.parse(widget.location.lat ?? ""),
-                  double.parse(widget.location.long ?? ""),
+        if (lat != null && long != null)
+          SizedBox(
+            height: context.queryHeight * 0.3,
+            width: double.infinity,
+            child: ClipRRect(
+              borderRadius: BorderRadius.all(
+                Radius.circular(
+                  Dimensions.r25,
                 ),
-                zoom: 14.0,
               ),
-              markers: {
-                Marker(
-                  markerId: const MarkerId('locationPin'),
-                  position: LatLng(
-                    double.parse(widget.location.lat ?? ""),
-                    double.parse(widget.location.long ?? ""),
-                  ),
+              child: GoogleMap(
+                initialCameraPosition: CameraPosition(
+                  target: LatLng(lat, long),
+                  zoom: 14.0,
                 ),
-              },
-              zoomControlsEnabled: false,
-              zoomGesturesEnabled: false,
-              compassEnabled: false,
+                markers: {
+                  Marker(
+                    markerId: const MarkerId('locationPin'),
+                    position: LatLng(lat, long),
+                  ),
+                },
+                zoomControlsEnabled: false,
+                zoomGesturesEnabled: false,
+                compassEnabled: false,
+              ),
             ),
           ),
-        ),
         /*hGap10,
         SingleChildScrollView(
           scrollDirection: Axis.horizontal,

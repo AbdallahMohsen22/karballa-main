@@ -1,6 +1,7 @@
 //ignore_for_file: annotate_overrides, overridden_fields
 
 import 'package:json_annotation/json_annotation.dart';
+import '../../../../core/shared/models/units/unit_model.dart';
 
 import '../../domain/entities/residential_complexes_entity.dart';
 
@@ -46,7 +47,8 @@ class ResidentialComplexesDataModel extends ResidentialComplexesDataEntity {
 }
 
 @JsonSerializable()
-class ResidentialComplexesDetailsModel extends ResidentialComplexesDetailsEntity {
+class ResidentialComplexesDetailsModel
+    extends ResidentialComplexesDetailsEntity {
   @JsonKey(name: "id", includeFromJson: true, includeToJson: false)
   final num? id;
   @JsonKey(name: "name_ar", includeFromJson: true, includeToJson: false)
@@ -55,6 +57,8 @@ class ResidentialComplexesDetailsModel extends ResidentialComplexesDetailsEntity
   final String? nameEn;
   @JsonKey(name: "user_name", includeFromJson: true, includeToJson: false)
   final String? userName;
+  @JsonKey(name: "video_url", includeFromJson: true, includeToJson: false)
+  final String? videoUrl;
   @JsonKey(
       name: "short_description_ar", includeFromJson: true, includeToJson: false)
   final String? shortDescriptionAr;
@@ -81,11 +85,15 @@ class ResidentialComplexesDetailsModel extends ResidentialComplexesDetailsEntity
   @JsonKey(name: "posts", includeFromJson: true, includeToJson: false)
   final List<PostModel>? posts;
 
+  @JsonKey(name: "location", includeFromJson: true, includeToJson: false)
+  final LocationModel? location;
+
   const ResidentialComplexesDetailsModel({
     this.id,
     this.nameAr,
     this.nameEn,
     this.userName,
+    this.videoUrl,
     this.shortDescriptionAr,
     this.shortDescriptionEn,
     this.descriptionAr,
@@ -97,12 +105,15 @@ class ResidentialComplexesDetailsModel extends ResidentialComplexesDetailsEntity
     this.createdAt,
     this.buildingImages,
     this.posts,
+    this.location,
   });
 
-  factory ResidentialComplexesDetailsModel.fromJson(Map<String, dynamic> json) =>
+  factory ResidentialComplexesDetailsModel.fromJson(
+          Map<String, dynamic> json) =>
       _$ResidentialComplexesDetailsModelFromJson(json);
 
-  Map<String, dynamic> toJson() => _$ResidentialComplexesDetailsModelToJson(this);
+  Map<String, dynamic> toJson() =>
+      _$ResidentialComplexesDetailsModelToJson(this);
 }
 
 @JsonSerializable()

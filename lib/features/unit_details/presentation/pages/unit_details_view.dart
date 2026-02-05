@@ -19,7 +19,6 @@ import '../widgets/name_price_row.dart';
 import '../widgets/rating_column.dart';
 import '../widgets/review_container.dart';
 import '../widgets/type_rate_row.dart';
-import '../widgets/video_container.dart';
 
 class UnitDetailsView extends StatefulWidget {
   final UnitDetailsEntity unitDetails;
@@ -247,26 +246,30 @@ class _UnitDetailsViewState extends State<UnitDetailsView> {
                         unitDetails.deletionLog == null
                             ? const SizedBox.shrink()
                             : Container(
-                          padding:
-                          const EdgeInsetsDirectional.all(Dimensions.p16),
-                          decoration: BoxDecoration(
-                            color: AppColors.errorContainerColor,
-                            borderRadius: BorderRadius.all(
-                              Radius.circular(
-                                Dimensions.r20,
+                                padding: const EdgeInsetsDirectional.all(
+                                    Dimensions.p16),
+                                decoration: BoxDecoration(
+                                  color: AppColors.errorContainerColor,
+                                  borderRadius: BorderRadius.all(
+                                    Radius.circular(
+                                      Dimensions.r20,
+                                    ),
+                                  ),
+                                ),
+                                child: Center(
+                                  child: Text(
+                                    (unitDetails.deletionLog?.reason != null &&
+                                            unitDetails.deletionLog?.reason ==
+                                                "Sold")
+                                        ? S.of(context).sold
+                                        : S.of(context).rented,
+                                    style:
+                                        CustomTextStyle.kTextStyleF15.copyWith(
+                                      color: context.customColors.errorColor,
+                                    ),
+                                  ),
+                                ),
                               ),
-                            ),
-                          ),
-                          child: Center(
-                            child: Text(
-                              (unitDetails.deletionLog?.reason != null && unitDetails.deletionLog?.reason == "Sold") ?
-                              S.of(context).sold : S.of(context).rented,
-                              style: CustomTextStyle.kTextStyleF15.copyWith(
-                                color: context.customColors.errorColor,
-                              ),
-                            ),
-                          ),
-                        ),
                         hGap20,
                         NamePriceRow(
                           name: unitDetails.name ?? "",
@@ -353,84 +356,79 @@ class _UnitDetailsViewState extends State<UnitDetailsView> {
                             ? hGap10
                             : const SizedBox.shrink(),
                         unitDetails.ownerId == userId
-                                ? BlocListener<MyAdsCubit, MyAdsStates>(
-                                    listener: (context, state) {
-                                      final myAdsCubit =
-                                          MyAdsCubit.get(context);
-                                      state.maybeWhen(
-                                        changeStatusSuccess: (state) {
-                                          if (state.success == true) {
-                                            context
-                                              ..defaultSnackBar(
-                                                title: S.of(context).success,
-                                                description:
-                                                    state.message ?? "",
-                                                type:
-                                                    ToastificationType.success,
-                                              )
-                                              ..pop(null);
-                                            myAdsCubit.getMyAds();
-                                          } else {
-                                            context
-                                              ..defaultSnackBar(
-                                                title: S.of(context).error,
-                                                description:
-                                                    state.message ?? "",
-                                                type: ToastificationType.error,
-                                              )
-                                              ..pop(null);
-                                          }
-                                        },
-                                        error: (failure) {
-                                          context
-                                            ..defaultSnackBar(
-                                              title: S.of(context).error,
-                                              description: failure.message,
-                                              type: ToastificationType.error,
-                                            )
-                                            ..pop(null);
-                                        },
-                                        orElse: () {},
-                                      );
+                            ? BlocListener<MyAdsCubit, MyAdsStates>(
+                                listener: (context, state) {
+                                  final myAdsCubit = MyAdsCubit.get(context);
+                                  state.maybeWhen(
+                                    changeStatusSuccess: (state) {
+                                      if (state.success == true) {
+                                        context
+                                          ..defaultSnackBar(
+                                            title: S.of(context).success,
+                                            description: state.message ?? "",
+                                            type: ToastificationType.success,
+                                          )
+                                          ..pop(null);
+                                        myAdsCubit.getMyAds();
+                                      } else {
+                                        context
+                                          ..defaultSnackBar(
+                                            title: S.of(context).error,
+                                            description: state.message ?? "",
+                                            type: ToastificationType.error,
+                                          )
+                                          ..pop(null);
+                                      }
                                     },
-                                    child: Row(children: [
-                                      Expanded(
-                                        child: CustomBtn(
-                                          stream: Stream.value(true),
-                                          condition: true,
-                                          label: S.of(context).saled,
-                                          onPressed: () {
-                                            myAdsCubit.changeMyAdStatus(
-                                              StatusModel(
-                                                productId: unitDetails.id,
-                                                method: "put",
-                                              ),
-                                            );
-                                          },
-                                        ),
-                                      ),
-                                      hGap10,
-                                      Expanded(
-                                        child: CustomBtn(
-                                          stream: Stream.value(true),
-                                          condition: true,
-                                          label: S.of(context).deleteAd,
-                                          onPressed: () {
-                                            showDialog(
-                                              context: context,
-                                              builder: (context) =>
-                                                  BlocProvider(
-                                                create: (context) =>
-                                                    di<MyAdsCubit>(),
-                                                child: _buildDeleteReasonDialog(
-                                                    unitDetails.id!),
-                                              ),
-                                            );
-                                          },
-                                        ),
-                                      ),
-                                    ]
-                                        /*children: [
+                                    error: (failure) {
+                                      context
+                                        ..defaultSnackBar(
+                                          title: S.of(context).error,
+                                          description: failure.message,
+                                          type: ToastificationType.error,
+                                        )
+                                        ..pop(null);
+                                    },
+                                    orElse: () {},
+                                  );
+                                },
+                                child: Row(children: [
+                                  Expanded(
+                                    child: CustomBtn(
+                                      stream: Stream.value(true),
+                                      condition: true,
+                                      label: S.of(context).saled,
+                                      onPressed: () {
+                                        myAdsCubit.changeMyAdStatus(
+                                          StatusModel(
+                                            productId: unitDetails.id,
+                                            method: "put",
+                                          ),
+                                        );
+                                      },
+                                    ),
+                                  ),
+                                  hGap10,
+                                  Expanded(
+                                    child: CustomBtn(
+                                      stream: Stream.value(true),
+                                      condition: true,
+                                      label: S.of(context).deleteAd,
+                                      onPressed: () {
+                                        showDialog(
+                                          context: context,
+                                          builder: (context) => BlocProvider(
+                                            create: (context) =>
+                                                di<MyAdsCubit>(),
+                                            child: _buildDeleteReasonDialog(
+                                                unitDetails.id!),
+                                          ),
+                                        );
+                                      },
+                                    ),
+                                  ),
+                                ]
+                                    /*children: [
                                   Expanded(
                                     child: CustomBtn(
                                       stream: Stream.value(true),
@@ -463,9 +461,9 @@ class _UnitDetailsViewState extends State<UnitDetailsView> {
                                     ),
                                   ),
                                 ],*/
-                                        ),
-                                  )
-                                : const SizedBox.shrink()
+                                    ),
+                              )
+                            : const SizedBox.shrink()
                       ],
                     );
                   },
@@ -481,12 +479,18 @@ class _UnitDetailsViewState extends State<UnitDetailsView> {
   }
 }
 
-Widget _buildImageContainer(List<ImageEntity>? images, String? videoUrl, num unitId) {
-  return videoUrl != null && videoUrl.isNotEmpty
-      ? VideoContainer(
-          videoUrl: "${ApiConstants.imageUrl}$videoUrl",
-        ) :
-    ImageContainer(
+Widget _buildImageContainer(
+    List<ImageEntity>? images, String? videoUrl, num unitId) {
+  // Video is disabled for now due to playback issues
+  /*if (videoUrl != null && videoUrl.isNotEmpty) {
+    final String formattedVideoUrl = videoUrl.startsWith("http")
+        ? videoUrl
+        : "${ApiConstants.imageUrl.replaceAll(RegExp(r'/$'), '')}/${videoUrl.replaceAll(RegExp(r'^/'), '')}";
+    return VideoContainer(
+      videoUrl: formattedVideoUrl,
+    );
+  } else {*/
+  return ImageContainer(
     image: images!.isNotEmpty
         ? images.first
         : ImageEntity(
@@ -495,6 +499,7 @@ Widget _buildImageContainer(List<ImageEntity>? images, String? videoUrl, num uni
             path: "",
           ),
   );
+  //}
 }
 
 Widget _buildDeleteReasonDialog(num adId) {

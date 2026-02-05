@@ -311,7 +311,7 @@ class AppRouters {
           settings,
         );
 
-        case reviewsViewPageRoute:
+      case reviewsViewPageRoute:
         final args = settings.arguments as ReviewsArgs;
         return _buildRoute(
           BlocProvider(
@@ -420,13 +420,13 @@ class AppRouters {
       case videoPlayerPageRoute:
         final args = settings.arguments as VideoPlayerArgs;
         return _buildRoute(
-             VideoPlayerView(
-               videoPath: args.videoUrl!,
-             ),
+            VideoPlayerView(
+              videoPath: args.videoUrl!,
+            ),
             isIOS,
             settings);
 
-        /// Settings Routes
+      /// Settings Routes
       case userProfilePageRoute:
         return _buildRoute(
             BlocProvider(
@@ -527,9 +527,16 @@ class AppRouters {
         );
       case residentialComplexesPageRoute:
         return _buildRoute(
-          BlocProvider(
-            create: (context) => di<ResidentialComplexesCubit>()
-              ..getResidentialComplexesOffices(),
+          MultiBlocProvider(
+            providers: [
+              BlocProvider(
+                create: (context) => di<ResidentialComplexesCubit>()
+                  ..getResidentialComplexesOffices(),
+              ),
+              BlocProvider(
+                create: (context) => di<UnitCubit>(),
+              ),
+            ],
             child: const ResidentialComplexesView(),
           ),
           isIOS,
@@ -539,8 +546,15 @@ class AppRouters {
       case residentialComplexesDetailsPageRoute:
         final args = settings.arguments as ResidentialComplexesArgs;
         return _buildRoute(
-          BlocProvider(
-            create: (context) => di<ResidentialComplexesCubit>(),
+          MultiBlocProvider(
+            providers: [
+              BlocProvider(
+                create: (context) => di<ResidentialComplexesCubit>(),
+              ),
+              BlocProvider(
+                create: (context) => di<UnitCubit>(),
+              ),
+            ],
             child: ResidentialComplexesDetailsView(
               residentialComplexesDetailsEntity: args.officeDetails!,
             ),

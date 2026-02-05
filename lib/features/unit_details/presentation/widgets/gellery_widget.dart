@@ -34,7 +34,7 @@ class GalleryWidget extends StatelessWidget {
       },
       child: images.isNotEmpty
           ? Padding(
-              padding: const EdgeInsetsDirectional.all(Dimensions.p30),
+              padding: const EdgeInsetsDirectional.all(Dimensions.p10),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [

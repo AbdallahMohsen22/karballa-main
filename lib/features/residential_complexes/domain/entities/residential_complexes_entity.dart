@@ -1,4 +1,5 @@
 import 'package:equatable/equatable.dart';
+import '../../../../core/shared/entities/unit_entity.dart';
 
 class ResidentialComplexesEntity extends Equatable {
   final num? page;
@@ -14,8 +15,12 @@ class ResidentialComplexesEntity extends Equatable {
   });
 
   @override
-  List<Object?> get props => [page, success, message, data,];
-
+  List<Object?> get props => [
+        page,
+        success,
+        message,
+        data,
+      ];
 }
 
 class ResidentialComplexesDataEntity extends Equatable {
@@ -27,7 +32,6 @@ class ResidentialComplexesDataEntity extends Equatable {
 
   @override
   List<Object?> get props => [officesList];
-
 }
 
 class ResidentialComplexesDetailsEntity extends Equatable {
@@ -47,6 +51,8 @@ class ResidentialComplexesDetailsEntity extends Equatable {
   final List<BuildingImagesEntity>? buildingImages;
   final List<PostEntity>? posts;
 
+  final String? videoUrl;
+  final LocationEntity? location;
 
   const ResidentialComplexesDetailsEntity({
     this.id,
@@ -64,11 +70,12 @@ class ResidentialComplexesDetailsEntity extends Equatable {
     this.createdAt,
     this.buildingImages,
     this.posts,
+    this.videoUrl,
+    this.location,
   });
 
   @override
-  List<Object?> get props =>
-      [
+  List<Object?> get props => [
         id,
         nameAr,
         nameEn,
@@ -83,9 +90,10 @@ class ResidentialComplexesDetailsEntity extends Equatable {
         publisherAvatar,
         createdAt,
         buildingImages,
-        posts
+        posts,
+        videoUrl,
+        location,
       ];
-
 }
 
 class PostEntity extends Equatable {
@@ -97,20 +105,17 @@ class PostEntity extends Equatable {
   final int? shareNumber;
   final String? createdAt;
 
-
-  const PostEntity({
-    this.id,
-    this.descriptionAr,
-    this.descriptionEn,
-    this.image,
-    this.residentialComplexId,
-    this.shareNumber,
-    this.createdAt
-  });
+  const PostEntity(
+      {this.id,
+      this.descriptionAr,
+      this.descriptionEn,
+      this.image,
+      this.residentialComplexId,
+      this.shareNumber,
+      this.createdAt});
 
   @override
-  List<Object?> get props =>
-      [
+  List<Object?> get props => [
         id,
         descriptionAr,
         descriptionEn,
@@ -118,7 +123,6 @@ class PostEntity extends Equatable {
         residentialComplexId,
         createdAt,
       ];
-
 }
 
 class BuildingImagesEntity extends Equatable {
@@ -127,21 +131,14 @@ class BuildingImagesEntity extends Equatable {
   final int? residentialComplexId;
   final String? createdAt;
 
-
-  const BuildingImagesEntity({
-    this.id,
-    this.image,
-    this.residentialComplexId,
-    this.createdAt
-  });
+  const BuildingImagesEntity(
+      {this.id, this.image, this.residentialComplexId, this.createdAt});
 
   @override
-  List<Object?> get props =>
-      [
+  List<Object?> get props => [
         id,
         image,
         residentialComplexId,
         createdAt,
       ];
-
 }

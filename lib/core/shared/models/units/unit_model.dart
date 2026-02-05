@@ -187,8 +187,10 @@ class LocationModel extends LocationEntity {
     this.long,
   });
 
-  factory LocationModel.fromJson(Map<String, dynamic> json) =>
-      _$LocationModelFromJson(json);
+  factory LocationModel.fromJson(Map<String, dynamic> json) => LocationModel(
+        lat: json['lat']?.toString(),
+        long: (json['long'] ?? json['lang'])?.toString(),
+      );
 
   Map<String, dynamic> toJson() => _$LocationModelToJson(this);
 }
@@ -207,6 +209,8 @@ class OwnerModel extends OwnerEntity {
   final String? phone;
   @JsonKey(name: "id", includeFromJson: true, includeToJson: false)
   final num? id;
+  @JsonKey(name: "image", includeFromJson: true, includeToJson: false)
+  final String? image;
 
   const OwnerModel({
     this.firstName,
@@ -215,6 +219,7 @@ class OwnerModel extends OwnerEntity {
     this.role,
     this.phone,
     this.id,
+    this.image,
   }) : super(
           firstName: firstName,
           lastName: lastName,
@@ -222,6 +227,7 @@ class OwnerModel extends OwnerEntity {
           role: role,
           phone: phone,
           id: id,
+          image: image,
         );
 
   factory OwnerModel.fromJson(Map<String, dynamic> json) => OwnerModel(
@@ -231,6 +237,7 @@ class OwnerModel extends OwnerEntity {
         role: json['role'] as String?,
         phone: json['phone'] as String?,
         id: json['id'] as num?,
+        image: json['image'] as String?,
       );
 
   Map<String, dynamic> toJson() => _$OwnerModelToJson(this);

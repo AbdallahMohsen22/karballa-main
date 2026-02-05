@@ -29,7 +29,9 @@ class CompanyContainer extends StatelessWidget {
             children: [
               ClipOval(
                 child: CachedNetworkImageWrapper(
-                  imageUrl: "https://picsum.photos/seed/picsum/200/300",
+                  imageUrl: (owner.image != null && owner.image!.isNotEmpty)
+                      ? "${ApiConstants.imageUrl}${owner.image}"
+                      : "https://picsum.photos/seed/picsum/200/300",
                   height: 39.r,
                   width: 39.r,
                   fit: BoxFit.cover,

@@ -168,6 +168,7 @@ class OwnerEntity extends Equatable {
   final String? role;
   final String? phone;
   final num? id;
+  final String? image;
 
   const OwnerEntity({
     this.firstName,
@@ -176,6 +177,7 @@ class OwnerEntity extends Equatable {
     this.id,
     this.officeName,
     this.role,
+    this.image,
   });
 
   @override
@@ -186,6 +188,7 @@ class OwnerEntity extends Equatable {
         role,
         phone,
         id,
+        image,
       ];
 }
 

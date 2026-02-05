@@ -290,6 +290,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "legalDivisions":
             MessageLookupByLibrary.simpleMessage("الشعب القانونية"),
         "livingRoom": MessageLookupByLibrary.simpleMessage("غرفة معيشة"),
+        "location": MessageLookupByLibrary.simpleMessage("الموقع"),
         "locationAndUtilities":
             MessageLookupByLibrary.simpleMessage("الموقع والخدمات"),
         "locationPermissionIsDenied": MessageLookupByLibrary.simpleMessage(

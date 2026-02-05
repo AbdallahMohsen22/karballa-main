@@ -3022,6 +3022,16 @@ class S {
     );
   }
 
+  /// `Location`
+  String get location {
+    return Intl.message(
+      'Location',
+      name: 'location',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Ownership Type`
   String get ownershipType {
     return Intl.message(
