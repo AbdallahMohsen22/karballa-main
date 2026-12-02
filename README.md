@@ -1,16 +1,23 @@
-# karballa
+# Karballa — Real Estate App
 
-A new Flutter project.
+A real estate app for browsing and exploring properties, with map-based search and rich media listings.
 
-## Getting Started
+## Features
 
-This project is a starting point for a Flutter application.
+- Property listings with photos and video (video_player + thumbnails)
+- Map-based property discovery (Google Maps)
+- Property details with rich media
+- Push notifications (Firebase Cloud Messaging)
+- Analytics and crash reporting (Firebase Analytics, Crashlytics)
+- Offline-first caching with Hive
+- Multi-language support (intl)
 
-A few resources to get you started if this is your first Flutter project:
+## Tech stack
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+- Flutter / Dart
+- State management: BLoC/Cubit (flutter_bloc, hydrated_bloc)
+- Networking: Dio + Retrofit, HTTP/2, cache and smart-retry interceptors
+- Dependency injection: get_it + injectable
+- Immutable models: Freezed
+- Firebase: Cloud Messaging, Analytics, Crashlytics
+- Local storage: Hive
